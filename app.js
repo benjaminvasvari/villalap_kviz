@@ -326,8 +326,29 @@ function gradeExam(examItems) {
   };
 }
 
+function aggregatePresenceState(stateObj) {
+  const byVisitor = new Map();
+  for (const [key, metas] of Object.entries(stateObj || {})) {
+    const list = Array.isArray(metas) ? metas : [];
+    for (const m of list) {
+      const vid = (m && m.visitorId) || key;
+      const prevExam = byVisitor.get(vid) === true;
+      const isExam = Boolean(m && m.mode === "exam");
+      byVisitor.set(vid, prevExam || isExam);
+    }
+  }
+  let inExamCount = 0;
+  for (const isExam of byVisitor.values()) {
+    if (isExam) inExamCount++;
+  }
+  return {
+    onlineCount: Math.max(1, byVisitor.size),
+    inExamCount
+  };
+}
+
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { renderMath, buildRandomExam, gradeExam, shuffle };
+  module.exports = { renderMath, buildRandomExam, gradeExam, shuffle, aggregatePresenceState };
 }
 
 // --- 3. Böngészős UI és Állapotkezelés ---
@@ -1018,12 +1039,94 @@ if (typeof document !== "undefined") {
   }
 
   // ==========================================================================
-  // 8. ÉLŐ JELENLÉT (SUPABASE REALTIME / HELYI BROADCAST) ÉS MEGOSZTÁS
+  // 8. ÉLŐ JELENLÉT (EGYEDI LÁTOGATÓK + REALTIME / HELYI SZINKRON) & MEGOSZTÁS
   // ==========================================================================
-  const liveClientId =
+  const VISITOR_STORAGE_KEY = "villalap_visitor_id_v1";
+  const liveTabId =
     (typeof crypto !== "undefined" && crypto.randomUUID
       ? crypto.randomUUID()
       : `${Date.now()}_${Math.random().toString(36).slice(2, 9)}`);
+
+  function getPersistentLocalVisitorId() {
+    try {
+      const existing = localStorage.getItem(VISITOR_STORAGE_KEY);
+      if (existing) return existing;
+      const fresh = `loc_${liveTabId}`;
+      localStorage.setItem(VISITOR_STORAGE_KEY, fresh);
+      return fresh;
+    } catch (e) {
+      return `loc_${liveTabId}`;
+    }
+  }
+
+  function getDeviceSignature() {
+    const ua = (typeof navigator !== "undefined" && navigator.userAgent) || "";
+    let os = "other";
+    if (/iphone|ipad|ipod/i.test(ua)) os = "ios";
+    else if (/android/i.test(ua)) os = "android";
+    else if (/macintosh|mac os x/i.test(ua)) os = "mac";
+    else if (/windows/i.test(ua)) os = "win";
+    else if (/linux/i.test(ua)) os = "linux";
+
+    let scr = "0x0@100";
+    if (typeof window !== "undefined" && window.screen) {
+      const w = Number(window.screen.width) || 0;
+      const h = Number(window.screen.height) || 0;
+      const dpr = Math.round((Number(window.devicePixelRatio) || 1) * 100);
+      scr = `${Math.max(w, h)}x${Math.min(w, h)}@${dpr}`;
+    }
+
+    let tz = "tz";
+    try {
+      tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "tz";
+    } catch (e) {}
+
+    return `${os}|${scr}|${tz}`;
+  }
+
+  async function resolveVisitorId(cfg) {
+    const sig = getDeviceSignature();
+    const cacheKey = `villalap_net_vid_${sig}`;
+    try {
+      const cached = sessionStorage.getItem(cacheKey);
+      if (cached && cached.startsWith("v_")) return cached;
+    } catch (e) {}
+
+    const baseUrl = String(cfg.supabaseUrl || "").trim().replace(/\/+$/, "");
+    const anonKey = String(cfg.supabaseAnonKey || "").trim();
+    if (!baseUrl || !anonKey) return getPersistentLocalVisitorId();
+
+    const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 2500) : null;
+    try {
+      const res = await fetch(`${baseUrl}/functions/v1/visitor-id`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          apikey: anonKey
+        },
+        body: JSON.stringify({ sig }),
+        signal: controller ? controller.signal : undefined
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data && typeof data.visitorId === "string" && data.visitorId.startsWith("v_")) {
+          try {
+            sessionStorage.setItem(cacheKey, data.visitorId);
+          } catch (e) {}
+          return data.visitorId;
+        }
+      }
+    } catch (e) {
+      // Hálózati/timeout hiba esetén visszalépünk a tartós helyi azonosítóra
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+
+    return getPersistentLocalVisitorId();
+  }
+
+  let activeVisitorId = getPersistentLocalVisitorId();
   let liveChannel = null;
   let localBroadcast = null;
   const localPeers = new Map();
@@ -1067,24 +1170,36 @@ if (typeof document !== "undefined") {
   function syncLocalPeersView() {
     const now = Date.now();
     for (const [id, info] of localPeers.entries()) {
-      if (id !== liveClientId && now - info.ts > 16000) localPeers.delete(id);
+      if (id !== liveTabId && now - info.ts > 16000) localPeers.delete(id);
     }
-    localPeers.set(liveClientId, { mode: currentPresenceMode(), ts: now });
-    let inExam = 0;
+    localPeers.set(liveTabId, { visitorId: activeVisitorId, mode: currentPresenceMode(), ts: now });
+    const byVisitor = new Map();
     for (const info of localPeers.values()) {
-      if (info.mode === "exam") inExam++;
+      const vid = info.visitorId || liveTabId;
+      byVisitor.set(vid, (byVisitor.get(vid) === true) || info.mode === "exam");
     }
-    renderPresencePill(localPeers.size, inExam, false);
+    let inExam = 0;
+    for (const isExam of byVisitor.values()) {
+      if (isExam) inExam++;
+    }
+    renderPresencePill(Math.max(1, byVisitor.size), inExam, false);
   }
 
   function syncPresenceMode() {
     const payload = { mode: currentPresenceMode(), ts: Date.now() };
     if (liveChannel) {
-      liveChannel.track({ clientId: liveClientId, mode: payload.mode }).catch(() => {});
+      liveChannel
+        .track({ visitorId: activeVisitorId, tabId: liveTabId, mode: payload.mode })
+        .catch(() => {});
     } else if (localBroadcast) {
       syncLocalPeersView();
       try {
-        localBroadcast.postMessage({ type: "ping", id: liveClientId, mode: payload.mode });
+        localBroadcast.postMessage({
+          type: "ping",
+          id: liveTabId,
+          visitorId: activeVisitorId,
+          mode: payload.mode
+        });
       } catch (e) {}
     } else {
       renderPresencePill(1, payload.mode === "exam" ? 1 : 0, false);
@@ -1099,7 +1214,8 @@ if (typeof document !== "undefined") {
           type: "broadcast",
           event: "exam_finished",
           payload: {
-            clientId: liveClientId,
+            visitorId: activeVisitorId,
+            tabId: liveTabId,
             baseEarned: summary.baseEarned,
             baseMax: summary.baseMax,
             grade: summary.grade
@@ -1110,7 +1226,8 @@ if (typeof document !== "undefined") {
       try {
         localBroadcast.postMessage({
           type: "exam_finished",
-          id: liveClientId,
+          id: liveTabId,
+          visitorId: activeVisitorId,
           baseEarned: summary.baseEarned,
           baseMax: summary.baseMax,
           grade: summary.grade
@@ -1132,25 +1249,25 @@ if (typeof document !== "undefined") {
       const pill = document.getElementById("live-presence-pill");
       if (pill) pill.textContent = "🟢 Kapcsolódás...";
 
-      const startSupabase = () => {
+      const visitorPromise = resolveVisitorId(cfg);
+
+      const startSupabase = async () => {
         if (!window.supabase || typeof window.supabase.createClient !== "function") return;
+        activeVisitorId = await visitorPromise;
         const client = window.supabase.createClient(cfg.supabaseUrl.trim(), cfg.supabaseAnonKey.trim());
         const chName = (cfg.channelName || "villalap-2026-live").trim();
         liveChannel = client.channel(chName, {
-          config: { presence: { key: liveClientId } }
+          config: { presence: { key: liveTabId } }
         });
 
         liveChannel.on("presence", { event: "sync" }, () => {
-          const state = liveChannel.presenceState();
-          const entries = Object.values(state).flat();
-          const onlineCount = Math.max(1, entries.length);
-          const inExamCount = entries.filter((e) => e && e.mode === "exam").length;
-          renderPresencePill(onlineCount, inExamCount, true);
+          const stats = aggregatePresenceState(liveChannel.presenceState());
+          renderPresencePill(stats.onlineCount, stats.inExamCount, true);
         });
 
         liveChannel.on("broadcast", { event: "exam_finished" }, (msg) => {
           const p = msg && msg.payload;
-          if (!p || p.clientId === liveClientId) return;
+          if (!p || p.visitorId === activeVisitorId || p.tabId === liveTabId) return;
           showLiveToast(`🎉 Valaki épp végzett a vizsgával: ${p.baseEarned}/${p.baseMax} (${p.grade}-es)!`);
         });
 
@@ -1182,12 +1299,21 @@ if (typeof document !== "undefined") {
       localBroadcast = new BroadcastChannel("villalap_local_presence");
       localBroadcast.onmessage = (ev) => {
         const d = ev.data || {};
-        if (!d.id || d.id === liveClientId) return;
+        if (!d.id || d.id === liveTabId) return;
         if (d.type === "ping" || d.type === "hello") {
-          localPeers.set(d.id, { mode: d.mode || "browse", ts: Date.now() });
+          localPeers.set(d.id, {
+            visitorId: d.visitorId || d.id,
+            mode: d.mode || "browse",
+            ts: Date.now()
+          });
           if (d.type === "hello") {
             try {
-              localBroadcast.postMessage({ type: "ping", id: liveClientId, mode: currentPresenceMode() });
+              localBroadcast.postMessage({
+                type: "ping",
+                id: liveTabId,
+                visitorId: activeVisitorId,
+                mode: currentPresenceMode()
+              });
             } catch (e) {}
           }
           syncLocalPeersView();
@@ -1195,16 +1321,22 @@ if (typeof document !== "undefined") {
           localPeers.delete(d.id);
           syncLocalPeersView();
         } else if (d.type === "exam_finished") {
-          showLiveToast(`🎉 Egy másik lapon végzett a vizsga: ${d.baseEarned}/${d.baseMax} (${d.grade}-es)!`);
+          if (d.visitorId && d.visitorId === activeVisitorId) return;
+          showLiveToast(`🎉 Egy másik eszközön végzett a vizsga: ${d.baseEarned}/${d.baseMax} (${d.grade}-es)!`);
         }
       };
       try {
-        localBroadcast.postMessage({ type: "hello", id: liveClientId, mode: currentPresenceMode() });
+        localBroadcast.postMessage({
+          type: "hello",
+          id: liveTabId,
+          visitorId: activeVisitorId,
+          mode: currentPresenceMode()
+        });
       } catch (e) {}
       setInterval(syncPresenceMode, 6000);
       window.addEventListener("beforeunload", () => {
         try {
-          localBroadcast.postMessage({ type: "bye", id: liveClientId });
+          localBroadcast.postMessage({ type: "bye", id: liveTabId });
         } catch (e) {}
       });
     }
