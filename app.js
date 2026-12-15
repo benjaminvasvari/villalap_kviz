@@ -178,14 +178,18 @@ function buildRandomExam({
     return true;
   };
 
-  // Válasszunk ki véletlenszerűen 3–4 dinamikus számolós sablont (ha nem csak statikus vizsgamód)
+  // Válasszunk ki véletlenszerűen max. 4 dinamikus számolást (4. témakörből legfeljebb 2, másból max. 1)
   const dynamicByTopic = {};
   if (sourceMode !== "vizsga" && templates.length > 0) {
-    const chosenTemplates = shuffle(templates).slice(0, Math.min(4, templates.length));
-    chosenTemplates.forEach((tpl, idx) => {
+    const chosenTemplates = [];
+    for (const tpl of shuffle(templates)) {
+      const currentInTopic = (dynamicByTopic[tpl.topic] || []).length;
+      const maxPerTopic = tpl.topic === 4 ? 2 : 1;
+      if (currentInTopic >= maxPerTopic) continue;
+      chosenTemplates.push(tpl);
       const gen = tpl.generate();
       const item = {
-        id: `dyn_${tpl.key}_${idx}`,
+        id: `dyn_${tpl.key}_${chosenTemplates.length - 1}`,
         topic: tpl.topic,
         cat: tpl.cat,
         tag: tpl.tag,
@@ -199,7 +203,8 @@ function buildRandomExam({
       };
       if (!dynamicByTopic[tpl.topic]) dynamicByTopic[tpl.topic] = [];
       dynamicByTopic[tpl.topic].push(item);
-    });
+      if (chosenTemplates.length >= 4) break;
+    }
   }
 
   const picked = [];
@@ -503,11 +508,11 @@ if (typeof document !== "undefined") {
     const imscCount = QUESTIONS.filter((q) => q.imsc).length;
     const trapCount = QUESTIONS.filter((q) => q.trap).length;
     document.getElementById("exam-bank-summary").innerHTML = `
-      <span class="stat-chip">📚 Összes statikus kérdés: ${QUESTIONS.length} db</span>
-      <span class="stat-chip">📝 Éles vizsgabank + Mochi: ${vizsgaCount} db</span>
-      <span class="stat-chip">💡 Új diás/labor kérdések: ${ujCount} db</span>
-      <span class="stat-chip">⚡ Dinamikus számolós sablonok: ${TEMPLATES.length} db</span>
-      <span class="stat-chip">⚠ Csapdák & Mochi-javítások: ${trapCount} db</span>
+      <span class="stat-chip">📚 Kérdésbank: ${QUESTIONS.length} kérdés</span>
+      <span class="stat-chip">📝 Múltbeli vizsgák & ZH-k: ${vizsgaCount} db</span>
+      <span class="stat-chip">💡 Előadás & labor: ${ujCount} db</span>
+      <span class="stat-chip">⚡ Véletlen számolástípusok: ${TEMPLATES.length} féle</span>
+      <span class="stat-chip">⚠ Vizsgacsapdák: ${trapCount} db</span>
       <span class="stat-chip">🏅 IMSC kérdések: ${imscCount} db</span>
     `;
 
@@ -1038,13 +1043,13 @@ if (typeof document !== "undefined") {
       pill.textContent = `🟢 ${onlineCount} sorstárs online • 📝 ${inExamCount} épp vizsgát ír`;
     } else if (onlineCount > 1 || inExamCount > 0) {
       pill.classList.remove("is-live");
-      pill.textContent = `🟢 Helyi mód (${onlineCount} nyitott lap • ${inExamCount} vizsgázik)`;
+      pill.textContent = `🟢 ${onlineCount} fő online • 📝 ${inExamCount} vizsgázik`;
     } else {
       pill.classList.remove("is-live");
       pill.textContent =
         typeof navigator !== "undefined" && navigator.onLine === false
-          ? "🟢 Offline mód"
-          : "🟢 Helyi mód";
+          ? "🟢 Offline gyakorlómód"
+          : "🟢 1 fő online";
     }
   }
 
@@ -1124,6 +1129,9 @@ if (typeof document !== "undefined") {
       (typeof navigator === "undefined" || navigator.onLine !== false);
 
     if (hasSupabase) {
+      const pill = document.getElementById("live-presence-pill");
+      if (pill) pill.textContent = "🟢 Kapcsolódás...";
+
       const startSupabase = () => {
         if (!window.supabase || typeof window.supabase.createClient !== "function") return;
         const client = window.supabase.createClient(cfg.supabaseUrl.trim(), cfg.supabaseAnonKey.trim());

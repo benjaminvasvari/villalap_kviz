@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#5b8cff" />
-  <meta name="description" content="BME VIK Villamos alapismeretek (BMEVIETAA00) Moodle vizsgaszimulátor 185+ lektorált kérdéssel és véletlenszerű számolásokkal." />
+  <meta name="description" content="BME VIK Villamos alapismeretek (BMEVIETAA00) Moodle vizsgaszimulátor 280+ vizsgakérdéssel és véletlenszerű számolásokkal." />
   <meta property="og:title" content="Villamos Alapismeretek — Moodle Vizsgaszimulátor" />
   <meta property="og:description" content="30 kérdéses véletlenszerű vizsgaszimuláció, azonnali visszajelzés, képletek és élő jelenlét." />
   <meta property="og:type" content="website" />
@@ -19,9 +19,9 @@
       <div class="brand">
         <div class="brand-row">
           <h1>Villamos Alapismeretek — Moodle Vizsgaszimulátor</h1>
-          <span id="live-presence-pill" class="live-pill" title="Valós idejű jelenlét (Supabase vagy helyi böngészőfül-szinkron)">🟢 Helyi mód</span>
+          <span id="live-presence-pill" class="live-pill" title="Élő jelenlét">🟢 Kapcsolódás...</span>
         </div>
-        <p>BMEVIETAA00 • 30 kérdés • 40 perc • Lektorált kérdésbank (01–13. előadás + dinamikus számolások)</p>
+        <p>BMEVIETAA00 • 30 kérdés • 40 perc • 01–13. előadás és 1–3. labor teljes kérdésbank</p>
       </div>
       <div class="header-actions">
         <div class="mode-tabs" role="tablist">
@@ -79,9 +79,9 @@
           <div class="setup-field">
             <label for="exam-source-select">Kérdésforrás összeállítása</label>
             <select id="exam-source-select" class="select-input">
-              <option value="mix" selected>Valós vizsgamix (Éles bank + új diás kérdések + random számolások)</option>
-              <option value="vizsga">Csak éles vizsgabank (Mochi + múltbeli vizsgák/ZH-k)</option>
-              <option value="uj">Csak új / diákból származó kérdések (02–13. ea + laborok)</option>
+              <option value="mix" selected>Teljes vizsgamix (Múltbeli vizsgák + előadás/labor kérdések + számolások)</option>
+              <option value="vizsga">Csak múltbeli vizsgák és ZH-k törzsbankja</option>
+              <option value="uj">Csak előadás- és laborkérdések (01–13. ea + 1–3. mérés)</option>
             </select>
           </div>
           <div class="setup-field">
@@ -259,18 +259,18 @@
           placeholder="Keresés kérdések, fogalmak vagy magyarázatok között (pl. BGA, giroszkóp, CMOS, Zener, Weibull)..."
         />
         <select id="sheet-source-filter" class="select-input sheet-select">
-          <option value="all">Minden forrás</option>
-          <option value="vizsga">Éles vizsgabank + Mochi</option>
-          <option value="uj">Új diás / labor kérdések</option>
+          <option value="all">Minden kérdés</option>
+          <option value="vizsga">Múltbeli vizsgák & ZH-k</option>
+          <option value="uj">Előadás- & laborkérdések</option>
           <option value="imsc">IMSC kérdések</option>
-          <option value="trap">Csapdák & Mochi-javítások</option>
+          <option value="trap">Vizsgacsapdák & típusfeladatok</option>
         </select>
       </div>
       <div id="sheet-list" class="sheet-list"></div>
     </section>
 
     <footer class="footer-note">
-      Online (Vercel) & offline (<code>file://</code>) használatra kész • Lektorált kérdésbank: <code>questions.js</code> • Ponthatárok: 50% (2), 60% (3), 70% (4), 85% (5)
+      BME VIK Villamos alapismeretek (BMEVIETAA00) • Ponthatárok: 50% (2), 60% (3), 70% (4), 85% (5) • Rossz válaszért nincs pontlevonás
     </footer>
   </div>
 

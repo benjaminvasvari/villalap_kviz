@@ -3045,6 +3045,1566 @@ window.QUIZ_QUESTIONS = [
       "Mindkettő ellenállása állandó marad."
     ],
     why: "13. előadás 22. dia: NTC (Negatív Hőfoktényező, metál-oxid) ellenállása hőre csökken; PTC (bárium-titanát / fémek) ellenállása nő."
+  },
+  // ==========================================================================
+  // BŐVÍTÉS: 01–13. ELŐADÁS ÉS 1–3. LABOR VALÓS VIZSGATÍPUSÚ KÉRDÉSEI (186–282)
+  // ==========================================================================
+  {
+    id: 186,
+    topic: 1,
+    cat: "t01_03",
+    tag: "01 • Konstrukciós szintek",
+    source: "uj",
+    trap: false,
+    q: "Mi az elektronikai rendszerek konstrukciós szintjeinek helyes növekvő sorrendje?",
+    a: "tokozás szint – kártya szint – középszint – rack szint",
+    w: [
+      "kártya szint – tokozás szint – rack szint – középszint",
+      "középszint – kártya szint – tokozás szint – rack szint",
+      "tokozás szint – középszint – rack szint – kártya szint"
+    ],
+    why: "01. előadás: a konstrukciós hierarchia az alkatrész/tokozás szinttől indul a PCB kártya és középszint felé, végül a rack szintig épül fel."
+  },
+  {
+    id: 187,
+    topic: 1,
+    cat: "t01_03",
+    tag: "01 • Elektromos töltés",
+    source: "uj",
+    trap: false,
+    q: "Mi az elektromos töltés (Q) SI mértékegysége és alapegységekkel felírt alakja?",
+    a: "C, ami A · s",
+    w: [
+      "V, ami J / s",
+      "J, ami W · C",
+      "A, ami C · s"
+    ],
+    why: "01. előadás: a töltés mértékegysége a coulomb [C], definíció szerint 1 C = 1 A · s (Q = I · t)."
+  },
+  {
+    id: 188,
+    topic: 1,
+    cat: "t01_03",
+    tag: "01 • Elemi töltés",
+    source: "uj",
+    trap: false,
+    q: "Mekkora nagyságrendű az elemi töltés (e) értéke?",
+    a: "1,6 · 10^{-19} C",
+    w: [
+      "8,85 · 10^{-12} C",
+      "1,6 · 10^{-12} C",
+      "6,02 · 10^{23} C"
+    ],
+    why: "01. előadás: e ≈ 1,602 · 10^{-19} C (a protoné +e, az elektroné -e)."
+  },
+  {
+    id: 189,
+    topic: 1,
+    cat: "t01_03",
+    tag: "01 • Síkkondenzátor",
+    source: "uj",
+    trap: false,
+    q: "Ha egy síkkondenzátor fegyverzeteinek távolságát kétszeresére növeljük, a kapacitása ...",
+    a: "a felére csökken.",
+    w: [
+      "kétszeresére nő.",
+      "négyszeresére csökken.",
+      "változatlan marad."
+    ],
+    why: "01. előadás: C = ε · frac(A, d), tehát a lemeztávolság (d) duplázásakor a kapacitás a felére esik."
+  },
+  {
+    id: 190,
+    topic: 1,
+    cat: "t01_03",
+    tag: "01 • Dielektrikumok",
+    source: "uj",
+    trap: false,
+    q: "Melyik anyag relatív dielektromos állandója (ε_{r}) éri el az 1000-es nagyságrendet?",
+    a: "Bárium-titanát.",
+    w: [
+      "Desztillált víz.",
+      "Üveg és porcelán.",
+      "Száraz levegő."
+    ],
+    why: "01. előadás 17. dia: levegő ~1, üveg 5–16, víz ~81, míg a bárium-titanát ε_{r} ≈ 1000."
+  },
+  {
+    id: 191,
+    topic: 1,
+    cat: "t01_03",
+    tag: "01 • Sávszerkezet",
+    source: "uj",
+    trap: false,
+    q: "Mi jellemzi a villamos szigetelőanyagok energiasáv-diagramját?",
+    a: "Széles tiltott sáv választja el a vegyérték- és a vezetési sávot.",
+    w: [
+      "A vegyértéksáv és a vezetési sáv teljesen átfedi egymást.",
+      "Keskeny tiltott sávja miatt szobahőmérsékleten is jól vezet.",
+      "Nincs benne vegyértéksáv, csak szabad protonok mozognak."
+    ],
+    why: "01. és 06. előadás: szigetelőben széles a tiltott sáv; hőgerjesztésre előbb olvad/bomlik, mintsem vezessen."
+  },
+  {
+    id: 192,
+    topic: 2,
+    cat: "t01_03",
+    tag: "02 • Lorentz-erő",
+    source: "uj",
+    trap: false,
+    q: "Két azonos irányú áramjárta párhuzamos vezető közötti Lorentz-erő iránya ...",
+    a: "vonzó.",
+    w: [
+      "taszító.",
+      "merőleges a vezetők síkjára.",
+      "mindig pontosan nulla."
+    ],
+    why: "02. előadás: azonos irányú áramok vonzzák egymást, az ellentétes irányú áramok pedig taszítják egymást."
+  },
+  {
+    id: 193,
+    topic: 2,
+    cat: "t01_03",
+    tag: "02 • Toroid tekercs",
+    source: "uj",
+    trap: false,
+    q: "Milyen az ideális toroid tekercs külső mágneses tere?",
+    a: "Szórt tere minimális, kívül közel nulla.",
+    w: [
+      "Kívül nagyobb, mint a vasmag belsejében.",
+      "Kizárólag a környező levegőben záródik.",
+      "Egyenáramnál végtelen messzire kiterjed."
+    ],
+    why: "02. előadás 12. dia: a zárt gyűrűs toroid mágneses fluxusa belül záródik, így a szórt külső tere minimális."
+  },
+  {
+    id: 194,
+    topic: 2,
+    cat: "t01_03",
+    tag: "02 • Mértékegységek",
+    source: "uj",
+    trap: false,
+    q: "Mi a mágneses indukció (B) SI mértékegysége?",
+    a: "T",
+    w: [
+      "Wb",
+      "H",
+      "A/m"
+    ],
+    why: "02. előadás: mágneses indukció B [T = Vs/m^2, Tesla]; fluxus Φ [Wb]; induktivitás L [H]; térerősség H [A/m]."
+  },
+  {
+    id: 195,
+    topic: 2,
+    cat: "t01_03",
+    tag: "02 • Mértékegységek",
+    source: "uj",
+    trap: false,
+    q: "Mi a mágneses fluxus (Φ) SI mértékegysége?",
+    a: "Wb",
+    w: [
+      "T",
+      "H",
+      "F"
+    ],
+    why: "02. előadás: Φ = B · A mértékegysége a Weber [Wb = V·s]."
+  },
+  {
+    id: 196,
+    topic: 2,
+    cat: "t01_03",
+    tag: "02 • Mágneses anyagok",
+    source: "uj",
+    trap: false,
+    q: "Melyik mágneses anyagcsoportba tartozik a vas, a nikkel és a kobalt?",
+    a: "Ferromágneses anyagok, μ_{r} >> 1.",
+    w: [
+      "Paramágneses anyagok, μ_{r} > 1.",
+      "Diamágneses anyagok, μ_{r} < 1.",
+      "Mágnesesen semlegesek, μ_{r} = 0."
+    ],
+    why: "02. előadás 7. dia: Fe, Ni, Co ferromágnesesek (μ_{r} >> 1), erősen sűrítik a mágneses teret."
+  },
+  {
+    id: 197,
+    topic: 2,
+    cat: "t01_03",
+    tag: "02 • Teljesítmény",
+    source: "uj",
+    trap: false,
+    q: "Egy ellenálláson hővé alakuló teljesítmény az átfolyó áramerősség növelésével ...",
+    a: "négyzetesen nő.",
+    w: [
+      "lineárisan nő.",
+      "fordítottan arányos.",
+      "változatlan marad."
+    ],
+    why: "02. előadás: P = I^2 · R, tehát az áramerősség négyzetével arányos a disszipált hőteljesítmény."
+  },
+  {
+    id: 198,
+    topic: 3,
+    cat: "t01_03",
+    tag: "03 • Vezetékellenállás",
+    source: "uj",
+    trap: false,
+    q: "Ha egy homogén fémes vezető hosszát kétszeresére növeljük azonos keresztmetszet mellett, az ellenállása ...",
+    a: "kétszeresére nő.",
+    w: [
+      "a felére csökken.",
+      "négyszeresére nő.",
+      "változatlan marad."
+    ],
+    why: "03. előadás: R = ρ · frac(l, A), így az ellenállás egyenesen arányos a vezető hosszával."
+  },
+  {
+    id: 199,
+    topic: 3,
+    cat: "t01_03",
+    tag: "03 • Vezetékellenállás",
+    source: "uj",
+    trap: false,
+    q: "Ha egy homogén fémes vezető keresztmetszetét kétszeresére növeljük azonos hossz mellett, az ellenállása ...",
+    a: "a felére csökken.",
+    w: [
+      "kétszeresére nő.",
+      "négyszeresére csökken.",
+      "változatlan marad."
+    ],
+    why: "03. előadás: R = ρ · frac(l, A), tehát az ellenállás fordítottan arányos a keresztmetszettel."
+  },
+  {
+    id: 200,
+    topic: 3,
+    cat: "t01_03",
+    tag: "03 • Vezetőképesség",
+    source: "uj",
+    trap: false,
+    q: "Mi a villamos vezetőképesség (G = frac(1, R)) SI mértékegysége?",
+    a: "S",
+    w: [
+      "Ω",
+      "F",
+      "H"
+    ],
+    why: "03. előadás: a konduktancia (vezetőképesség) mértékegysége a Siemens [S = 1/Ω]."
+  },
+  {
+    id: 201,
+    topic: 3,
+    cat: "t01_03",
+    tag: "03 • Szárazelem",
+    source: "uj",
+    trap: false,
+    q: "Mekkora egy hagyományos primer szárazelem névleges cellafeszültsége?",
+    a: "1,5 V",
+    w: [
+      "1,2 V",
+      "2,0 V",
+      "3,7 V"
+    ],
+    why: "03. előadás 14. dia: szárazelem = 1,5 V; NiMH = 1,2 V; ólom-sav = 2 V; Li-ion/Li-po = 3,7 V."
+  },
+  {
+    id: 202,
+    topic: 3,
+    cat: "t01_03",
+    tag: "03 • Akkumulátorok",
+    source: "uj",
+    trap: false,
+    q: "Mekkora az ólom-sav, illetve a NiMH akkumulátorcella névleges feszültsége?",
+    a: "Ólom-sav: 2 V | NiMH: 1,2 V",
+    w: [
+      "Ólom-sav: 1,2 V | NiMH: 2 V",
+      "Ólom-sav: 3,7 V | NiMH: 1,5 V",
+      "Ólom-sav: 1,5 V | NiMH: 3,7 V"
+    ],
+    why: "03. előadás 15. dia: ólom-sav cella ~2 V (autóakkuban 6 db sorosan = 12 V), NiMH = 1,2 V."
+  },
+  {
+    id: 203,
+    topic: 3,
+    cat: "t01_03",
+    tag: "03 • Energiasűrűség",
+    source: "uj",
+    trap: false,
+    q: "Az alábbi akkumulátor-technológiák közül melyik rendelkezik a legnagyobb fajlagos energiasűrűséggel?",
+    a: "Li-ion akkumulátor.",
+    w: [
+      "Ólom-sav akkumulátor.",
+      "Ni-Cd akkumulátor.",
+      "Ni-MH akkumulátor."
+    ],
+    why: "03. előadás 15. dia: növekvő energiasűrűségi sorrend: Ólom-sav < Ni-Cd < Ni-MH < Li-ion."
+  },
+  {
+    id: 204,
+    topic: 3,
+    cat: "t01_03",
+    tag: "03 • Ideális források",
+    source: "uj",
+    trap: false,
+    q: "Mekkora az ideális feszültségforrás és az ideális áramforrás belső ellenállása (R_{b})?",
+    a: "U-forrásnál R_{b} = 0, I-forrásnál R_{b} = ∞.",
+    w: [
+      "U-forrásnál R_{b} = ∞, I-forrásnál R_{b} = 0.",
+      "Mindkét ideális forrásnál pontosan R_{b} = 0.",
+      "Mindkét ideális forrásnál pontosan R_{b} = 50 Ω."
+    ],
+    why: "03. előadás: az ideális feszültségforrás soros R_{b}-je nulla (terhelésfüggetlen feszültség), az ideális áramforrás párhuzamos R_{b}-je végtelen."
+  },
+  {
+    id: 205,
+    topic: 3,
+    cat: "t01_03",
+    tag: "03 • Labor 1 (Tápegység)",
+    source: "uj",
+    trap: false,
+    q: "Mi történik a programozható DC tápegységgel, ha a terhelés eléri a beállított áramkorlátot?",
+    a: "Áramgenerátoros módba vált a kimeneti feszültség csökkentésével.",
+    w: [
+      "A kimeneti feszültséget megemeli a beállított áram tartásához.",
+      "Minden terheléstől függetlenül állandó 230 V AC-re vált.",
+      "Mechanikusan lekapcsolja a hálózati védőföldelést."
+    ],
+    why: "1. méréssegédlet: túláram/zárlat esetén a tápegység áramgenerátoros üzembe lép és visszaveszi a feszültséget."
+  },
+  {
+    id: 206,
+    topic: 3,
+    cat: "t01_03",
+    tag: "03 • Labor 1 (Oszcilloszkóp)",
+    source: "uj",
+    trap: false,
+    q: "Mire szolgál az oszcilloszkópon a trigger beállítása?",
+    a: "Periodikus jelek stabil, állóképszerű megjelenítésére.",
+    w: [
+      "A bemeneti ellenállás 4-vezetékes Kelvin-mérésre váltására.",
+      "A tápfeszültség rövidzár elleni áramkorlátjának beállítására.",
+      "A multiméter olvadóbiztosítékának szoftveres kioldására."
+    ],
+    why: "1. méréssegédlet: a trigger egy komparálási feszültségszint és élirány, amelyhez igazítva a szkóp állóképet ad periodikus jelekről."
+  },
+  {
+    id: 207,
+    topic: 4,
+    cat: "t04",
+    tag: "04 • Eredő ellenállás",
+    source: "uj",
+    trap: false,
+    q: "Mekkora két párhuzamosan kapcsolt, egyenként R értékű ellenállás eredője?",
+    a: "frac(R, 2)",
+    w: [
+      "2·R",
+      "R^2",
+      "frac(R, 4)"
+    ],
+    why: "04. előadás: párhuzamos eredő frac(R · R, R + R) = frac(R, 2)."
+  },
+  {
+    id: 208,
+    topic: 4,
+    cat: "t04",
+    tag: "04 • Áramosztó",
+    source: "uj",
+    trap: false,
+    q: "Párhuzamosan kapcsolt két különböző ellenállás közül melyiken folyik nagyobb áram?",
+    a: "A kisebb ellenállású ágon.",
+    w: [
+      "A nagyobb ellenállású ágon.",
+      "Mindkettőn pontosan ugyanakkora áram folyik.",
+      "Csak azon, amelyik közelebb van a generátorhoz."
+    ],
+    why: "04. előadás: párhuzamos ágakban I = U / R, azonos U mellett a kisebb ellenálláson nagyobb áram folyik."
+  },
+  {
+    id: 209,
+    topic: 4,
+    cat: "t04",
+    tag: "04 • Thevenin vs Norton",
+    source: "uj",
+    trap: false,
+    q: "Milyen terhelési viszonyok mellett célszerű Thevenin-, illetve Norton-helyettesítőképet használni?",
+    a: "Thevenint R_{t} >> R_{b}, Nortont R_{t} << R_{b} esetén.",
+    w: [
+      "Thevenint R_{t} << R_{b}, Nortont R_{t} >> R_{b} esetén.",
+      "Mindkettő kizárólag R_{t} = 0 rövidzárnál érvényes.",
+      "Csak váltakozó áramú transzformátoroknál választható."
+    ],
+    why: "03. előadás 24–26. dia: nagy teljesítményű/kis R_{b}-jű rendszereknél (R_{t} >> R_{b}) Thevenin, nagy belső ellenállású forrásoknál (R_{t} << R_{b}) Norton praktikus."
+  },
+  {
+    id: 210,
+    topic: 4,
+    cat: "t04",
+    tag: "04 • AC teljesítmények",
+    source: "uj",
+    trap: false,
+    q: "Váltakozó áramú körökben mit jelöl a Q és az S teljesítmény?",
+    a: "Q: meddő, S: látszólagos teljesítmény.",
+    w: [
+      "Q: hatásos, S: pillanatnyi teljesítmény.",
+      "Q: látszólagos, S: veszteségi teljesítmény.",
+      "Q: statikus töltés, S: soros impedancia."
+    ],
+    why: "04. előadás: P = hatásos [W], Q = meddő [var], S = látszólagos [VA]."
+  },
+  {
+    id: 211,
+    topic: 4,
+    cat: "t04",
+    tag: "04 • Háromfázis",
+    source: "uj",
+    trap: false,
+    q: "Mit jelent a vonali feszültség a háromfázisú hálózatban, és mekkora a hazai kisfeszültségű értéke?",
+    a: "Két fázisvezető között mért feszültség, ~400 V.",
+    w: [
+      "Egy fázisvezető és a nulla között mért feszültség, ~230 V.",
+      "A nullavezető és a védőföld között mért feszültség, ~120 V.",
+      "Egyetlen fázisvezető csúcsfeszültsége, ~325 V."
+    ],
+    why: "04. előadás: fázisfeszültség U_{f} = 230 V, vonali feszültség U_{v} = sqrt(3)·U_{f} ≈ 400 V két fázisvezető között."
+  },
+  {
+    id: 212,
+    topic: 4,
+    cat: "t04",
+    tag: "04 • Reaktancia",
+    source: "uj",
+    trap: false,
+    q: "Hogyan változik egy kondenzátor kapacitív reaktanciája (X_{C}), ha a szinuszos jel frekvenciáját növeljük?",
+    a: "Fordított arányban csökken.",
+    w: [
+      "Egyenes arányban növekszik.",
+      "Négyzetesen növekszik.",
+      "Független a frekvenciától."
+    ],
+    why: "04. előadás: X_{C} = frac(1, 2·π·f·C), így f növelésével csökken (nagy frekvencián jobban vezet)."
+  },
+  {
+    id: 213,
+    topic: 4,
+    cat: "t04",
+    tag: "04 • Reaktancia",
+    source: "uj",
+    trap: false,
+    q: "Hogyan változik egy tekercs induktív reaktanciája (X_{L}), ha a szinuszos jel frekvenciáját növeljük?",
+    a: "Egyenes arányban növekszik.",
+    w: [
+      "Fordított arányban csökken.",
+      "Négyzetesen csökken.",
+      "Független a frekvenciától."
+    ],
+    why: "04. előadás: X_{L} = 2·π·f·L, így a frekvencia növelésével lineárisan nő."
+  },
+  {
+    id: 214,
+    topic: 5,
+    cat: "t05",
+    tag: "05 • Négyszögjel",
+    source: "uj",
+    trap: false,
+    q: "A felfutási idő (t_{r}) definíció szerint a jel felfutó élénél a jel ...",
+    a: "10 és 90 százaléka közötti idő.",
+    w: [
+      "0 és 50 százaléka közötti idő.",
+      "20 és 80 százaléka közötti idő.",
+      "33 és 66 százaléka közötti idő."
+    ],
+    why: "05. előadás és 3. mérés: mind a felfutási (10% -> 90%), mind a lefutási (90% -> 10%) időt 10% és 90% között mérjük."
+  },
+  {
+    id: 215,
+    topic: 5,
+    cat: "t05",
+    tag: "05 • Időállandó",
+    source: "uj",
+    trap: false,
+    q: "Mi egy soros R–L tag időállandójának (τ) helyes képlete?",
+    a: "τ = frac(L, R)",
+    w: [
+      "τ = R · L",
+      "τ = frac(R, L)",
+      "τ = sqrt(L · R)"
+    ],
+    why: "05. előadás: RC tagnál τ = R · C, míg RL tagnál τ = frac(L, R)."
+  },
+  {
+    id: 216,
+    topic: 5,
+    cat: "t05",
+    tag: "05 • Tranziens",
+    source: "uj",
+    trap: false,
+    q: "Hány időállandó (τ) alatt tekinthető gyakorlatilag teljesen (>99%) befejezettnek egy RC tag feltöltődése?",
+    a: "5·τ idő alatt.",
+    w: [
+      "1·τ idő alatt.",
+      "2·τ idő alatt.",
+      "10·τ idő alatt."
+    ],
+    why: "05. előadás: 1τ = 63,2%, 3τ = 95,0%, 5τ = 99,3%."
+  },
+  {
+    id: 217,
+    topic: 5,
+    cat: "t05",
+    tag: "05 • Decibel",
+    source: "uj",
+    trap: false,
+    q: "Hány decibelnek (dB) felel meg közelítőleg a teljesítmény kétszeresére növekedése?",
+    a: "+3 dB",
+    w: [
+      "+6 dB",
+      "+10 dB",
+      "+20 dB"
+    ],
+    why: "05. előadás 9. dia: 10·log_{10}(2) ≈ +3,01 dB."
+  },
+  {
+    id: 218,
+    topic: 5,
+    cat: "t05",
+    tag: "05 • Hullámimpedancia",
+    source: "uj",
+    trap: false,
+    q: "Mekkora az UTP Ethernet kábel, illetve a szabad tér jellemző hullámimpedanciája?",
+    a: "UTP kábel: 100 Ω | szabad tér: 377 Ω",
+    w: [
+      "UTP kábel: 50 Ω | szabad tér: 100 Ω",
+      "UTP kábel: 377 Ω | szabad tér: 100 Ω",
+      "UTP kábel: 75 Ω | szabad tér: 50 Ω"
+    ],
+    why: "05. előadás és órajegyzet 8. o.: UTP Z_{0} = 100 Ω, szabad tér Z = 120·π ≈ 377 Ω."
+  },
+  {
+    id: 219,
+    topic: 5,
+    cat: "t05",
+    tag: "05 • Fourier-sor",
+    source: "uj",
+    trap: false,
+    q: "Milyen szinuszos harmonikusokból áll egy szimmetrikus ideális négyszögjel Fourier-sora?",
+    a: "Az alapharmonikusból és végtelen sok páratlan felharmonikusából.",
+    w: [
+      "Kizárólag az alapharmonikusból és páros felharmonikusokból.",
+      "Csak véges számú egyenfeszültségű lépcsőből, harmonikus nélkül.",
+      "Mindössze az első két páros szinuszos komponensből."
+    ],
+    why: "05. előadás és órajegyzet 6. o.: az ideális szimmetrikus négyszögjel csak 1., 3., 5., ... páratlan felharmonikusok végtelen összegéből áll."
+  },
+  {
+    id: 220,
+    topic: 5,
+    cat: "t05",
+    tag: "05 • Szűrők / IMSC",
+    source: "imsc",
+    imsc: true,
+    trap: false,
+    q: "Soros R–C tagban a kimeneti feszültséget az ellenálláson (U_{R}) vesszük le. Milyen szűrőkarakterisztikát kapunk?",
+    a: "Felüláteresztő szűrő",
+    w: [
+      "Aluláteresztő szűrő",
+      "Sáváteresztő szűrő",
+      "Sávzáró szűrő"
+    ],
+    why: "05. előadás és órajegyzet 7. o.: C DC-n szakadás (U_{R} = 0), nagy frekvencián rövidzár (U_{R} = U_{be}), tehát CR tagként felüláteresztő."
+  },
+  {
+    id: 221,
+    topic: 6,
+    cat: "t06_08",
+    tag: "06 • Félvezetők",
+    source: "uj",
+    trap: false,
+    q: "Mit nevezünk „n” típusú félvezetőnek?",
+    a: "Melyben a szabad elektronok vannak túlsúlyban.",
+    w: [
+      "Melyben a pozitív lyukak vannak túlsúlyban.",
+      "Melyben egyáltalán nincsenek töltéshordozók.",
+      "Melyben csak III. csoportú akceptorok találhatók."
+    ],
+    why: "06. előadás: V. csoportú donor adalékolással elektronfelesleg keletkezik -> n típusú félvezető."
+  },
+  {
+    id: 222,
+    topic: 6,
+    cat: "t06_08",
+    tag: "06 • Adalékolás",
+    source: "uj",
+    trap: false,
+    q: "Hány vegyértékelektronja van a szilíciumnak, illetve az n-típusú donor adalékoknak?",
+    a: "A szilíciumnak 4, a donor adalékoknak 5.",
+    w: [
+      "A szilíciumnak 3, a donor adalékoknak 4.",
+      "A szilíciumnak 4, a donor adalékoknak 3.",
+      "A szilíciumnak 5, a donor adalékoknak 6."
+    ],
+    why: "06. előadás: az elemi félvezetők (Si, Ge) IV. csoportúak (4 e^-), a donorok V. csoportúak (5 e^-), az akceptorok III. csoportúak (3 e^-)."
+  },
+  {
+    id: 223,
+    topic: 6,
+    cat: "t06_08",
+    tag: "06 • Félvezetők / IMSC",
+    source: "imsc",
+    imsc: true,
+    trap: false,
+    q: "Melyek a jellemző donor adalékanyagok szilícium félvezetőknél?",
+    a: "P, As, Sb",
+    w: [
+      "B, Al, Ga",
+      "B, P, In",
+      "Ga, In, Al"
+    ],
+    why: "06. előadás: V. főcsoportú donorok = P, As, Sb, Bi (III. főcsoportú akceptorok = B, Al, Ga, In)."
+  },
+  {
+    id: 224,
+    topic: 6,
+    cat: "t06_08",
+    tag: "06 • Diódák",
+    source: "uj",
+    trap: false,
+    q: "Mekkora a germánium és a Schottky-dióda jellemző nyitófeszültsége?",
+    a: "Ge: ~0,2 V | Schottky: ~0,3 V",
+    w: [
+      "Ge: ~0,7 V | Schottky: ~1,2 V",
+      "Ge: ~2,0 V | Schottky: ~3,3 V",
+      "Ge: ~5,0 V | Schottky: ~0,7 V"
+    ],
+    why: "06. előadás és 2. mérés: Ge ≈ 0,2 V, Schottky ≈ 0,2–0,4 V (~0,3 V), Si ≈ 0,6–0,7 V, LED ≈ 2–3 V."
+  },
+  {
+    id: 225,
+    topic: 6,
+    cat: "t06_08",
+    tag: "06 • LED",
+    source: "uj",
+    trap: false,
+    q: "Mekkora egy látható fényű LED jellemző nyitófeszültsége, és mitől függ a színe?",
+    a: "2–3 V, a színe az anyagától és adalékától függ.",
+    w: [
+      "0,2–0,3 V, a színe csak a soros ellenállástól függ.",
+      "5–12 V, a színe az áramerősség négyzetétől függ.",
+      "0,7 V, a színe kizárólag a tok átmérőjétől függ."
+    ],
+    why: "06. előadás és 2. mérés: LED U_{ny} ≈ 2–3 V (piros ~1,8 V, zöld ~2,4 V, kék/fehér ~2,7 V), hullámhosszát a félvezető anyaga/adaléka határozza meg."
+  },
+  {
+    id: 226,
+    topic: 6,
+    cat: "t06_08",
+    tag: "06 • Speciális diódák",
+    source: "uj",
+    trap: false,
+    q: "Melyik dióda szolgál rövid, nagyenergiájú túlfeszültség-impulzusok levezetésére?",
+    a: "Szupresszor-dióda.",
+    w: [
+      "Varikap-dióda.",
+      "Alagút-dióda.",
+      "Fotodióda."
+    ],
+    why: "06. előadás: a szupresszor-dióda impulzusszerű túlfeszültségnél rövidzárba megy át (védi az áramkört, akár az olvadóbiztosítékot kioldva)."
+  },
+  {
+    id: 227,
+    topic: 6,
+    cat: "t06_08",
+    tag: "06 • Diódaegyenlet",
+    source: "uj",
+    trap: false,
+    q: "Hogyan változik egy nyitóirányú dióda dinamikus ellenállása (r_{d} = frac(U_{T}, I)) a munkaponti áram növelésekor?",
+    a: "Fordított arányban csökken.",
+    w: [
+      "Egyenes arányban növekszik.",
+      "Négyzetesen növekszik.",
+      "Teljesen állandó marad."
+    ],
+    why: "06. előadás: r_{d} = frac(U_{T}, I) (ahol U_{T} ≈ 25 mV), így nagyobb munkaponti áramnál kisebb a dinamikus ellenállás."
+  },
+  {
+    id: 228,
+    topic: 6,
+    cat: "t06_08",
+    tag: "06 • Fotodióda",
+    source: "uj",
+    trap: false,
+    q: "Milyen előfeszítéssel használják a fotodiódát külső táppal történő gyors fényérzékeléshez?",
+    a: "Záróirányú előfeszítéssel.",
+    w: [
+      "Nagyáramú nyitóirányú előfeszítéssel.",
+      "Váltakozó feszültségű túlfeszítéssel.",
+      "Külső rövidzárral átkötve."
+    ],
+    why: "06. előadás 21. dia: a fotodióda fényérzékelőként mindig záróirányban működik (külső feszültség nélkül pedig napelemként)."
+  },
+  {
+    id: 229,
+    topic: 8,
+    cat: "t06_08",
+    tag: "08 • BJT áramok",
+    source: "uj",
+    trap: false,
+    q: "Mi a helyes összefüggés egy aktív tartományban működő bipoláris tranzisztor áramai között?",
+    a: "I_{E} = I_{B} + I_{C} és I_{C} = β · I_{B}",
+    w: [
+      "I_{B} = I_{E} + I_{C} és I_{E} = β · I_{C}",
+      "I_{C} = I_{B} - I_{E} és I_{B} = β · I_{C}",
+      "I_{E} = I_{C} - I_{B} és I_{E} = β · I_{B}"
+    ],
+    why: "08. előadás: az emitteráram a bázis- és kollektoráram összege, az áramerősítés pedig I_{C} = β · I_{B}."
+  },
+  {
+    id: 230,
+    topic: 8,
+    cat: "t06_08",
+    tag: "08 • BJT erősítő",
+    source: "uj",
+    trap: false,
+    q: "Milyen fázisviszonyban van a földelt emitteres BJT erősítő kimeneti jele a bemenetihez képest?",
+    a: "180°-os fázisfordításban van.",
+    w: [
+      "Azonos fázisban van vele.",
+      "90°-ot siet a kimenet.",
+      "90°-ot késik a kimenet."
+    ],
+    why: "08. előadás és 2. mérés: közös emitteres alapkapcsolásban a bemenet emelkedése nyitja a tranzisztort, így csökken a kollektorfeszültség (180° fázisfordítás)."
+  },
+  {
+    id: 231,
+    topic: 8,
+    cat: "t06_08",
+    tag: "08 • FET",
+    source: "uj",
+    trap: false,
+    q: "Hogyan nevezzük a térvezérlésű tranzisztor (FET) három kivezetését?",
+    a: "Gate, Drain, Source.",
+    w: [
+      "Bázis, Kollektor, Emitter.",
+      "Anód, Katód, Gate.",
+      "Primer, Szekunder, Bázis."
+    ],
+    why: "08. előadás 16. dia: a FET kivezetései Gate (vezérlő), Drain és Source."
+  },
+  {
+    id: 232,
+    topic: 8,
+    cat: "t06_08",
+    tag: "08 • MOSFET",
+    source: "uj",
+    trap: false,
+    q: "Melyik FET-típus a legelterjedtebb napjaink ipari és digitális áramköreiben?",
+    a: "A növekményes MOSFET.",
+    w: [
+      "A kiürítéses JFET.",
+      "A germánium alapú kiürítéses MOSFET.",
+      "A ponttűs bipoláris tranzisztor."
+    ],
+    why: "08. előadás: az iparban és a digitális CMOS technikában a növekményes (önzáró) MOSFET az uralkodó."
+  },
+  {
+    id: 233,
+    topic: 8,
+    cat: "t06_08",
+    tag: "08 • Logikai szintek",
+    source: "uj",
+    trap: false,
+    q: "Mik a TTL (5 V) áramkörök kimeneti logikai feszültségszintjei a 08. előadás szerint?",
+    a: "U_{low}: 0–0,4 V | U_{high}: 4,5–5 V",
+    w: [
+      "U_{low}: 0–0,8 V | U_{high}: 2,4–5 V",
+      "U_{low}: 0–2,0 V | U_{high}: 3,3–5 V",
+      "U_{low}: 1,2–2,4 V | U_{high}: 4,0–5 V"
+    ],
+    why: "08. előadás 24. dia: a TTL kimenet 0–0,4 V (Low) és 4,5–5 V (High); a 0–0,8 V és 2,4–5 V a bemeneti szintek!"
+  },
+  {
+    id: 234,
+    topic: 8,
+    cat: "t06_08",
+    tag: "08 • Optocsatoló",
+    source: "uj",
+    trap: false,
+    q: "Milyen két belső elemet egyesít egy közös tokban az optocsatoló?",
+    a: "LED-et és fototranzisztort.",
+    w: [
+      "Két sorba kötött Zener-diódát.",
+      "BJT tranzisztort és relétekercset.",
+      "Varikap-diódát és induktivitást."
+    ],
+    why: "08. előadás 10. dia és 3. mérés: belső fényforrás (LED) és fényérzékelő (fototranzisztor/fotodióda) biztosítja a galvanikus leválasztást."
+  },
+  {
+    id: 235,
+    topic: 8,
+    cat: "t06_08",
+    tag: "08 • Tranzisztor üzemmódok",
+    source: "uj",
+    trap: false,
+    q: "Melyik két alapvető üzemmódban alkalmazzuk a tranzisztorokat az elektronikában?",
+    a: "Erősítő és kapcsolóüzemben.",
+    w: [
+      "Egyenirányító és hőelemes üzemben.",
+      "Kizárólag transzformátoros üzemben.",
+      "Fényelemként és szupravezetőként."
+    ],
+    why: "08. előadás és 2. mérés: a két alapvető üzemmód a lineáris erősítőüzem és a kapcsolóüzem."
+  },
+  {
+    id: 236,
+    topic: 8,
+    cat: "t06_08",
+    tag: "08 • BJT katalógusadat / IMSC",
+    source: "imsc",
+    imsc: true,
+    trap: false,
+    q: "Mit jelöl egy tranzisztor adatlapján az f_{T} határfrekvencia?",
+    a: "Ahol az áramerősítés 1-re csökken.",
+    w: [
+      "Ahol az áramerősítés a 70%-ára esik.",
+      "Ahol a maximális tápfeszültség nullázódik.",
+      "Ahol az erősítés kétszeresére növekszik."
+    ],
+    why: "08. előadás: f_{β}-nál -3 dB-lel (70%-ra) csökken az áramerősítés, míg f_{T} (tranzitfrekvencia, f_{1}) ott van, ahol |β| = 1-re esik."
+  },
+  {
+    id: 237,
+    topic: 9,
+    cat: "t09",
+    tag: "09 • Ideális OPA",
+    source: "uj",
+    trap: false,
+    q: "Mik az ideális műveleti erősítő bemeneti (R_{be}) és kimeneti (R_{ki}) ellenállásának értékei?",
+    a: "R_{be} = ∞ és R_{ki} = 0",
+    w: [
+      "R_{be} = 0 és R_{ki} = ∞",
+      "R_{be} = 50 Ω és R_{ki} = 50 Ω",
+      "R_{be} = 1 kΩ és R_{ki} = 1 MΩ"
+    ],
+    why: "09. előadás: ideális OPA modellnél végtelen nagy bemeneti ellenállás, nulla kimeneti ellenállás és végtelen nyílthurkú erősítés van."
+  },
+  {
+    id: 238,
+    topic: 9,
+    cat: "t09",
+    tag: "09 • Neminvertáló OPA",
+    source: "uj",
+    trap: false,
+    q: "Mi a neminvertáló műveleti erősítős alapkapcsolás feszültségerősítésének képlete?",
+    a: "A_{u} = 1 + frac(R_{v}, R_{1})",
+    w: [
+      "A_{u} = -frac(R_{v}, R_{1})",
+      "A_{u} = 1 - frac(R_{v}, R_{1})",
+      "A_{u} = frac(R_{1}, R_{v})"
+    ],
+    why: "09. előadás: neminvertálónál az erősítés mindig >= 1 és pozitív előjelű: A_{u} = 1 + frac(R_{v}, R_{1})."
+  },
+  {
+    id: 239,
+    topic: 9,
+    cat: "t09",
+    tag: "09 • Feszültségkövető",
+    source: "uj",
+    trap: false,
+    q: "Mekkora a műveleti erősítős feszültségkövető (buffer) erősítése, és mire használják?",
+    a: "A_{u} = 1, impedanciaillesztésre szolgál.",
+    w: [
+      "A_{u} = -1, fázisfordításra szolgál.",
+      "A_{u} = ∞, oszcillátor építésére szolgál.",
+      "A_{u} = 0,5, feszültségosztásra szolgál."
+    ],
+    why: "09. előadás: közvetlen negatív visszacsatolással (R_{v} = 0) U_{ki} = U_{be}, nagy bemeneti és kicsi kimeneti ellenállással illeszt."
+  },
+  {
+    id: 240,
+    topic: 9,
+    cat: "t09",
+    tag: "09 • Komparátor",
+    source: "uj",
+    trap: false,
+    q: "Ideális nyílthurkú komparátornál mekkora a kimeneti feszültség, ha U_{be}+ > U_{be}-?",
+    a: "U_{ki} = +U_{t}",
+    w: [
+      "U_{ki} = -U_{t}",
+      "U_{ki} = 0 V",
+      "U_{ki} = U_{be}+"
+    ],
+    why: "09. előadás: nyílthurkú komparátornál a pozitív bemeneti különbség a pozitív tápfeszültségre (+U_{t}) szaturálja a kimenetet."
+  },
+  {
+    id: 241,
+    topic: 9,
+    cat: "t09",
+    tag: "09 • Invertáló OPA",
+    source: "uj",
+    trap: false,
+    q: "Mekkora az invertáló műveleti erősítős alapkapcsolás bemeneti ellenállása (R_{be})?",
+    a: "R_{be} = R_{1}",
+    w: [
+      "R_{be} = ∞",
+      "R_{be} = R_{v}",
+      "R_{be} = R_{1} + R_{v}"
+    ],
+    why: "09. előadás: az invertáló bemenet virtuális földponton van (U_{be}- = 0 V), így a forrás az R_{1} bemeneti ellenállást látja."
+  },
+  {
+    id: 242,
+    topic: 9,
+    cat: "t09",
+    tag: "09 • Különbségképző OPA",
+    source: "uj",
+    trap: false,
+    q: "Melyik műveleti erősítős alapkapcsolás állítja elő az U_{ki} = frac(R_{2}, R_{1})·(U_{1} - U_{2}) kimenetet?",
+    a: "Különbségképző erősítő.",
+    w: [
+      "Feszültségkövető erősítő.",
+      "Relaxációs RC oszcillátor.",
+      "Nyílthurkú komparátor."
+    ],
+    why: "09. előadás: szimmetrikus ellenálláspárokkal (R_{1}=R_{3}, R_{2}=R_{4}) a két bemenet különbségét erősíti."
+  },
+  {
+    id: 243,
+    topic: 9,
+    cat: "t09",
+    tag: "09 • Oszcillátor",
+    source: "uj",
+    trap: false,
+    q: "Milyen kimeneti jelalakot állít elő a Schmitt-triggerből és RC tagból felépített oszcillátor?",
+    a: "Periodikus négyszögjelet.",
+    w: [
+      "Tiszta szinuszjelet.",
+      "Állandó egyenfeszültséget.",
+      "Egyetlen egyszeri impulzust."
+    ],
+    why: "09. előadás: a hiszterézises komparátor kimenete ±U_{t} között billen oda-vissza, négyszögjelet adva."
+  },
+  {
+    id: 244,
+    topic: 9,
+    cat: "t09",
+    tag: "09 • Schmitt-trigger / IMSC",
+    source: "imsc",
+    imsc: true,
+    trap: false,
+    q: "Mekkora egy szimmetrikus ±U_{t} táplálású Schmitt-trigger átbillenési küszöbszintje?",
+    a: "±U_{t} · frac(R_{1}, R_{1} + R_{v})",
+    w: [
+      "±U_{t} · frac(R_{v}, R_{1})",
+      "±U_{t} · (1 + frac(R_{v}, R_{1}))",
+      "±U_{t} · frac(R_{1}, R_{v})"
+    ],
+    why: "09. előadás 18–19. dia: a pozitív visszacsatolás egy feszültségosztót alkot a kimenet és a GND között: ±U_{t}·frac(R_{1}, R_{1}+R_{v})."
+  },
+  {
+    id: 245,
+    topic: 10,
+    cat: "t10",
+    tag: "10 • Boole-algebra",
+    source: "uj",
+    trap: false,
+    q: "Melyik három logikai alapművelet alkotja a bármely kombinációs hálózat felépítésére alkalmas NÉV-rendszert?",
+    a: "NEM, ÉS, VAGY",
+    w: [
+      "XOR, XNOR, D-tároló",
+      "Buffer, Schmitt, RC-tag",
+      "Csak az ÉS és a VAGY"
+    ],
+    why: "10. előadás 6. dia: bármilyen digitális kombinációs logikai hálózat felépíthető a NEM–ÉS–VAGY (NÉV) rendszerrel."
+  },
+  {
+    id: 246,
+    topic: 10,
+    cat: "t10",
+    tag: "10 • DRL kapuk",
+    source: "uj",
+    trap: false,
+    q: "Miért nem építhető meg kizárólag két diódával és egy ellenállással a NEM, NAND vagy NOR kapu?",
+    a: "Az invertáláshoz aktív tranzisztor kell.",
+    w: [
+      "A diódák csak váltakozó áramot engednek át.",
+      "Az ellenállás miatt a logikai jel mindig nulla.",
+      "Ehhez legalább négy dióda lenne szükséges."
+    ],
+    why: "10. előadás 31–47. dia: diódából és ellenállásból ÉS és VAGY építhető, de a jel invertálásához tranzisztor szükséges."
+  },
+  {
+    id: 247,
+    topic: 10,
+    cat: "t10",
+    tag: "10 • CMOS szerkezet",
+    source: "uj",
+    trap: false,
+    q: "Hogyan épül fel a 4 tranzisztoros CMOS NOR kapu?",
+    a: "Felül 2 soros PMOS, alul 2 párhuzamos NMOS.",
+    w: [
+      "Felül 2 párhuzamos PMOS, alul 2 soros NMOS.",
+      "Felül 2 soros NMOS, alul 2 párhuzamos PMOS.",
+      "1 párhuzamos diódapár és 2 lehúzó ellenállás."
+    ],
+    why: "10. előadás 60. dia: CMOS NOR = felül soros PMOS, alul párhuzamos NMOS (a NAND-dal pont fordítva)."
+  },
+  {
+    id: 248,
+    topic: 10,
+    cat: "t10",
+    tag: "10 • CMOS inverter",
+    source: "uj",
+    trap: false,
+    q: "Hány tranzisztorból áll egy alap CMOS inverter, és mekkora a statikus áramfogyasztása?",
+    a: "1 PMOS és 1 NMOS, statikusan nem fogyaszt.",
+    w: [
+      "2 NPN BJT és 1 ellenállás, mindig fogyaszt.",
+      "2 NMOS tranzisztor, statikusan mindig fogyaszt.",
+      "4 tranzisztor és 2 dióda, állandóan fogyaszt."
+    ],
+    why: "10. előadás 51–56. dia: a CMOS inverterben állandósult állapotban mindig csak az egyik MOS vezet, így nincs DC áramút a táp és GND között."
+  },
+  {
+    id: 249,
+    topic: 10,
+    cat: "t10",
+    tag: "10 • CMOS működés",
+    source: "uj",
+    trap: false,
+    q: "Mikor vezet az NMOS, illetve a PMOS tranzisztor a CMOS logikai kapcsolómodellben?",
+    a: "NMOS: magas, PMOS: alacsony Gate-jelnél.",
+    w: [
+      "NMOS: alacsony, PMOS: magas Gate-jelnél.",
+      "Mindkettő csak magas Gate-jelnél vezet.",
+      "Mindkettő kizárólag negatív Gate-nél vezet."
+    ],
+    why: "10. előadás 50. dia: az NMOS akkor rövidzár, ha G = +U_{t} (1), a PMOS akkor, ha G = 0 V (0)."
+  },
+  {
+    id: 250,
+    topic: 10,
+    cat: "t10",
+    tag: "10 • Igazságtáblázat",
+    source: "uj",
+    trap: false,
+    q: "Egy kétbemenetű NAND kapu kimenete mikor vesz fel logikai „0” értéket?",
+    a: "Csak ha mindkét bemenet „1”.",
+    w: [
+      "Csak ha mindkét bemenet „0”.",
+      "Ha a bemenetek különbözőek.",
+      "Ha legalább egyik bemenet „0”."
+    ],
+    why: "10. előadás 47. dia: a NAND az ÉS tagadása, így csak az (1, 1) bemenetre ad 0-t."
+  },
+  {
+    id: 251,
+    topic: 10,
+    cat: "t10",
+    tag: "10 • Igazságtáblázat",
+    source: "uj",
+    trap: false,
+    q: "Egy kétbemenetű NOR kapu kimenete mikor vesz fel logikai „1” értéket?",
+    a: "Csak ha mindkét bemenet „0”.",
+    w: [
+      "Csak ha mindkét bemenet „1”.",
+      "Ha a bemenetek különbözőek.",
+      "Ha legalább egyik bemenet „1”."
+    ],
+    why: "10. előadás 45. dia: a NOR a VAGY tagadása, ezért csak a (0, 0) bemenetre ad 1-et."
+  },
+  {
+    id: 252,
+    topic: 10,
+    cat: "t10",
+    tag: "10 • Univerzális kapuk",
+    source: "uj",
+    trap: false,
+    q: "Hogyan hozható létre ÉS (AND) kapu kizárólag kétbemenetű NAND kapukból?",
+    a: "Két NAND sorban, a második két lába összekötve.",
+    w: [
+      "Két NAND párhuzamosan, egy közös lehúzó ellenállással.",
+      "Egyetlen NAND két bemenetét közvetlenül összekötve.",
+      "Három NAND csillagkapcsolásban, diódás lezárással."
+    ],
+    why: "10. előadás 58–59. dia: a bemeneteit összekötve a második NAND inverterként működik, így NAND + NOT = AND."
+  },
+  {
+    id: 253,
+    topic: 10,
+    cat: "t10",
+    tag: "10 • CMOS SRAM",
+    source: "uj",
+    trap: false,
+    q: "Hány visszacsatolt CMOS inverter alkotja az 1 bites CMOS SRAM cella tárolóhurkát?",
+    a: "2 inverter, 4 tranzisztorral.",
+    w: [
+      "1 inverter, 2 diódával.",
+      "4 inverter, 8 ellenállással.",
+      "3 BJT, egy kondenzátorral."
+    ],
+    why: "10. előadás 65–66. dia: két keresztbecsatolt CMOS inverter (4 MOS tranzisztor) alkotja a bistabil tárolót."
+  },
+  {
+    id: 254,
+    topic: 10,
+    cat: "t10",
+    tag: "10 • D Flip-Flop",
+    source: "uj",
+    trap: false,
+    q: "Milyen kapuk vezérlik az adatbeírást és tárolást a CMOS D flip-flop áramkörben?",
+    a: "CMOS átviteli kapukkal.",
+    w: [
+      "Szupresszor-diódákkal.",
+      "Induktív relétekercsekkel.",
+      "Optikai transzformátorral."
+    ],
+    why: "10. előadás 68. dia: párhuzamos NMOS+PMOS tranzisztorpárból épülő CMOS átviteli (transmission) kapukat vezérel a CLK és negált CLK."
+  },
+  {
+    id: 255,
+    topic: 10,
+    cat: "t10",
+    tag: "10 • DRL jelszint",
+    source: "uj",
+    trap: false,
+    q: "Diódás-ellenállásos VAGY kapuban +5 V táp és 0,6 V dióda nyitófeszültség mellett mekkora a kimeneti magas („1”) szint?",
+    a: "4,4 V",
+    w: [
+      "5,0 V",
+      "0,6 V",
+      "2,5 V"
+    ],
+    why: "10. előadás 14. dia: a nyitó diódán esik 0,6 V, így a kimenet 5 V - 0,6 V = 4,4 V."
+  },
+  {
+    id: 256,
+    topic: 10,
+    cat: "t10",
+    tag: "10 • Modern CMOS",
+    source: "uj",
+    trap: false,
+    q: "Milyen hosszegység váltja fel a nanométert a jövőbeli félvezető technológiai csomópontok jelölésében?",
+    a: "Angstrom",
+    w: [
+      "Pikométer",
+      "Mikrométer",
+      "Milliméter"
+    ],
+    why: "10. előadás 70. dia: az N3, N2 jelölések után az A14, A10, A7, A5, A3, A2 csomópontok Angstrom (Å = 0,1 nm) alapúak."
+  },
+  {
+    id: 257,
+    topic: 11,
+    cat: "t11",
+    tag: "11 • CAE / BOM",
+    source: "uj",
+    trap: false,
+    q: "Mit tartalmaz az áramkörtervezés CAE fázisában készülő BOM lista?",
+    a: "A beépítendő alkatrészek tételes listáját.",
+    w: [
+      "A nyomtatott áramkör rézmaratási raszterét.",
+      "A késztermék IP vízvédelmi minősítését.",
+      "Az alkatrészek Weibull-hibagörbéjét."
+    ],
+    why: "11. előadás 11. dia: Bill of Materials (BOM) = az áramkör alkatrészeinek és paramétereinek „bevásárlólistája”."
+  },
+  {
+    id: 258,
+    topic: 11,
+    cat: "t11",
+    tag: "11 • EDA folyamat",
+    source: "uj",
+    trap: false,
+    q: "Mit nevezünk az áramkörtervezésben előre/hátra annotációnak?",
+    a: "Oda-vissza módosítást a terv fázisai között.",
+    w: [
+      "A NYÁK külső méretének gépi maratását.",
+      "Az alkatrészek kézi beültetési sorrendjét.",
+      "A hálózati főkapcsoló elhelyezési szabályát."
+    ],
+    why: "11. előadás 10. dia: iteratív folyamatként a layout és a sematikus terv közti kétirányú változás-átvezetést jelenti."
+  },
+  {
+    id: 259,
+    topic: 11,
+    cat: "t11",
+    tag: "11 • EMC zavarforrások",
+    source: "uj",
+    trap: false,
+    q: "Az EMC tervezésben az alábbiak közül melyik minősül természetes zavarforrásnak?",
+    a: "Villámlás és naptevékenység.",
+    w: [
+      "Teljesítményrelék és motorok.",
+      "Rádióadók és radarberendezések.",
+      "Kapcsolóüzemű egyenirányítók."
+    ],
+    why: "11. előadás 15. dia: természetes = villámlás, kozmikus sugárzás, naptevékenység; a relék, motorok, adók mesterségesek."
+  },
+  {
+    id: 260,
+    topic: 11,
+    cat: "t11",
+    tag: "11 • Érintésvédelem",
+    source: "uj",
+    trap: false,
+    q: "Mi jellemzi az I., illetve a III. érintésvédelmi osztályú készülékeket?",
+    a: "I.: védőföldelt | III.: törpefeszültségű",
+    w: [
+      "I.: kettős szigetelésű | III.: védőföldelt",
+      "I.: burkolatlan | III.: nagyfeszültségű",
+      "I.: törpefeszültségű | III.: kettős szigetelésű"
+    ],
+    why: "11. előadás 18. dia: I. = zöld-sárga védőföldelés; II. = kettős szigetelő burkolat; III. = 24–50 V_{eff} AC törpefeszültség."
+  },
+  {
+    id: 261,
+    topic: 11,
+    cat: "t11",
+    tag: "11 • Szabványos konstrukció",
+    source: "uj",
+    trap: false,
+    q: "Mi a fő hátránya a teljesen szabványokra épülő (IEC TC 48) készülékmegvalósításnak?",
+    a: "Kötött tervezés, túltervezettség és drágább nagy szériában.",
+    w: [
+      "Nem teszi lehetővé szabványos dobozok kiválasztását.",
+      "Növeli a rejtett mechanikai hibák előfordulását.",
+      "Kizárólag egyedi tömegtermékeknél alkalmazható."
+    ],
+    why: "11. előadás 22. dia: kevesebb a rejtett hiba, de megköti a tervező kezét, túltervezett és nagy sorozatban gazdaságtalan."
+  },
+  {
+    id: 262,
+    topic: 11,
+    cat: "t11",
+    tag: "11 • Hibaráta eloszlások",
+    source: "uj",
+    trap: false,
+    q: "Mely alkatrészek meghibásodását írja le a növekvő hibarátájú Normál (Gauss) eloszlás?",
+    a: "Izzólámpa, relé és kapcsoló.",
+    w: [
+      "Szilícium integrált áramkörök.",
+      "Réteg- és fémfilm-ellenállások.",
+      "Optikai fénykábelek és üvegcsövek."
+    ],
+    why: "11. előadás 42–43. dia: a bekapcsolva gyorsan öregedő, kopó alkatrészek (izzólámpa, relé, kapcsoló) Normál eloszlásúak; az IC/ellenállás exponenciális."
+  },
+  {
+    id: 263,
+    topic: 11,
+    cat: "t11",
+    tag: "11 • Megbízhatóság",
+    source: "uj",
+    trap: false,
+    q: "Mi az összefüggés a megbízhatósági függvény R(t) és a meghibásodási függvény F(t) között?",
+    a: "R(t) = 1 - F(t)",
+    w: [
+      "R(t) = 1 + F(t)",
+      "R(t) = -F(t)",
+      "R(t) = frac(1, F(t))"
+    ],
+    why: "11. előadás 36–37. dia: R(t) = 1 - F(t), amely 1-ről indul és 0-hoz tart (nem idő dimenziójú valószínűség)."
+  },
+  {
+    id: 264,
+    topic: 11,
+    cat: "t11",
+    tag: "11 • Minőségellenőrzés",
+    source: "uj",
+    trap: false,
+    q: "Mire szolgál a gyártásközi minőségellenőrzésben az AXI (Automatic X-ray Inspection)?",
+    a: "Rejtett forraszkötések röntgenes ellenőrzésére.",
+    w: [
+      "A termék várható élettartamának szimulációjára.",
+      "A nyomtatott áramkör rétegeinek kifúrására.",
+      "A késztermékek érintésvédelmi osztályozására."
+    ],
+    why: "11. előadás 33. dia: AXI = automatikus röntgenes vizsgálat (pl. BGA golyók alatti zárlat/üreg feltárása); AOI = optikai; ICT = áramköri teszt."
+  },
+  {
+    id: 265,
+    topic: 12,
+    cat: "t12",
+    tag: "12 • NYÁK felépítése",
+    source: "uj",
+    trap: false,
+    q: "Milyen anyag a legelterjedtebb FR4 NYÁK-hordozó, és mi a „via” szerepe?",
+    a: "Üvegszálas epoxigyanta; a via rétegeket köt össze.",
+    w: [
+      "Tiszta szilíciumlapka; a via az alkatrész hőelvezetője.",
+      "Kerámia szigetelő; a via a tápfeszültség olvadóbiztosítéka.",
+      "Poliamid fólia; a via a forrasztásgátló zöld lakk."
+    ],
+    why: "12. előadás 3. dia: az FR4 üvegszál-erősítésű epoxigyanta, a via pedig a több réteg rézfóliáját összekötő fémezett furat."
+  },
+  {
+    id: 266,
+    topic: 12,
+    cat: "t12",
+    tag: "12 • Interconnect",
+    source: "uj",
+    trap: false,
+    q: "Mit jelent a chipeknél az első szintű összeköttetés („first level interconnect”)?",
+    a: "A chip és a chiptartó közötti összeköttetést.",
+    w: [
+      "A chiptartó és a NYÁK hordozó közötti összeköttetést.",
+      "Két nyomtatott áramköri kártya közötti kábelezést.",
+      "A tápegység és a hálózati konnektor összekötését."
+    ],
+    why: "12. előadás 20. dia: 1. szint = szilícium chip és tokozás/chiptartó között; 2. szint = chiptartó és szerelőlemez között."
+  },
+  {
+    id: 267,
+    topic: 12,
+    cat: "t12",
+    tag: "12 • THT vs SMT",
+    source: "uj",
+    trap: false,
+    q: "Mi a furatszerelt (THT) technológia fő hátránya a felületszerelt (SMT) technológiához képest?",
+    a: "Mindkét oldalt igényli, nagy helyet foglal.",
+    w: [
+      "Egyáltalán nem forrasztható ólommentesen.",
+      "Kizárólag rugós foglalatban rögzíthető.",
+      "Csak egyetlen huzalozási réteggel működik."
+    ],
+    why: "12. előadás: a THT átmenő furatai a NYÁK mindkét oldalát elfoglalják, nagyobb az alkatrész, és ~40 kivezetés felett nehéz gépesíteni."
+  },
+  {
+    id: 268,
+    topic: 12,
+    cat: "t12",
+    tag: "12 • Tokozások",
+    source: "uj",
+    trap: false,
+    q: "Mely tokozások tartoznak a kerület menti (perimeter) felületszerelt IC-tokok közé?",
+    a: "SOIC, QFP és QFN.",
+    w: [
+      "BGA, LGA és PGA.",
+      "DIP, TO-220 és TO-3.",
+      "FR4, SAC és Type 6."
+    ],
+    why: "12. előadás 21. dia: perimeter (széleken kivezetett) SMD = SOIC, PLCC, QFP, QFN; területi (area array) = BGA, LGA."
+  },
+  {
+    id: 269,
+    topic: 12,
+    cat: "t12",
+    tag: "12 • Forraszötvözetek",
+    source: "uj",
+    trap: false,
+    q: "Mekkora a hagyományos ólmos Sn63/Pb37, illetve az ólommentes SAC forraszötvözet olvadáspontja?",
+    a: "Ólmos: 183 °C | Ólommentes SAC: ~217–221 °C",
+    w: [
+      "Ólmos: 250 °C | Ólommentes SAC: ~139 °C",
+      "Ólmos: 100 °C | Ólommentes SAC: ~183 °C",
+      "Ólmos: 320 °C | Ólommentes SAC: ~400 °C"
+    ],
+    why: "12. előadás: az eutektikus Sn63/Pb37 olvadáspontja 183 °C, az ólommentes SAC (Sn/Ag/Cu) 217–221 °C, az újraömlesztés csúcsa ~250 °C."
+  },
+  {
+    id: 270,
+    topic: 12,
+    cat: "t12",
+    tag: "12 • Folyasztószer",
+    source: "uj",
+    trap: false,
+    q: "Mi a folyasztószer (flux) elsődleges feladata forrasztás során?",
+    a: "A fémfelületek oxidmentesítése.",
+    w: [
+      "A kész áramkör vízálló lakkozása.",
+      "A NYÁK furatainak mechanikus maratása.",
+      "Az ólommentes ötvözet lehűtése."
+    ],
+    why: "12. előadás: a flux eltávolítja az oxidréteget a fémfelületekről és elősegíti a megolvadt forrasz terülését."
+  },
+  {
+    id: 271,
+    topic: 12,
+    cat: "t12",
+    tag: "12 • Reflow gyártás",
+    source: "uj",
+    trap: false,
+    q: "Mi az újraömlesztéses (reflow) SMD gyártás fő lépéseinek helyes sorrendje?",
+    a: "Pasztafelvitel – beültetés – újraömlesztés.",
+    w: [
+      "Beültetés – pasztafelvitel – hullámforrasztás.",
+      "Újraömlesztés – stencilnyomtatás – beültetés.",
+      "Furatkészítés – THT beültetés – pasztamosás."
+    ],
+    why: "12. előadás: stencilnyomtatás (pasztafelvitel) -> pick&place / collect&place beültetés -> konvekciós kemencés újraömlesztés."
+  },
+  {
+    id: 272,
+    topic: 12,
+    cat: "t12",
+    tag: "12 • Hőprofil",
+    source: "uj",
+    trap: false,
+    q: "Mi a reflow forrasztási hőprofil négy egymást követő szakasza?",
+    a: "Melegítés – hőntartás – újraömlesztés – hűlés.",
+    w: [
+      "Hűlés – hőntartás – melegítés – szitázás.",
+      "Mosás – maratás – beültetés – röntgenezés.",
+      "Előfeszítés – letörés – vágás – hűlés."
+    ],
+    why: "12. előadás 36. dia: a 4 szakasz sorrendben: melegítés (előmelegítés), hőntartás (soak), újraömlesztés (reflow peak ~250 °C), hűlés."
+  },
+  {
+    id: 273,
+    topic: 12,
+    cat: "t12",
+    tag: "12 • Értéksorok / IMSC",
+    source: "imsc",
+    imsc: true,
+    trap: false,
+    q: "Hány elemet tartalmaz egy dekádon belül a 10%-os, illetve az 1%-os tűrésű szabványos értéksor?",
+    a: "10%: 12 elem | 1%: 96 elem",
+    w: [
+      "10%: 6 elem | 1%: 24 elem",
+      "10%: 24 elem | 1%: 48 elem",
+      "10%: 10 elem | 1%: 100 elem"
+    ],
+    why: "12. előadás 8. dia: E6 (±20%), E12 (±10%), E24 (±5%), E48 (±2%), E96 (±1%), E192 (±0,5%)."
+  },
+  {
+    id: 274,
+    topic: 12,
+    cat: "t12",
+    tag: "12 • SMD méretek",
+    source: "uj",
+    trap: false,
+    q: "Az alábbi szabványos SMD méretkódok közül melyik jelöli a legnagyobb fizikai méretű és teljesítményű ellenállást?",
+    a: "1206",
+    w: [
+      "0805",
+      "0603",
+      "0402"
+    ],
+    why: "12. előadás 18. dia: 1206 (1/4 W) > 0805 (1/8 W) > 0603 (1/10 W) > 0402 (1/16 W) > 0201 > 01005."
+  },
+  {
+    id: 275,
+    topic: 13,
+    cat: "t13",
+    tag: "13 • Hőérzékelők",
+    source: "uj",
+    trap: false,
+    q: "Milyen fizikai hatáson alapul a hőelem (thermocouple) feszültségkeltése?",
+    a: "A Seebeck-effektuson két különböző fémnél.",
+    w: [
+      "A piezoelektromos kristály összenyomásán.",
+      "A belső fotoelektromos töltésszétválasztáson.",
+      "A félvezető átmenet Zener-letörésén."
+    ],
+    why: "13. előadás 21. dia: két különböző fém melegpontján a Seebeck-hatás mV nagyságrendű termofeszültséget kelt."
+  },
+  {
+    id: 276,
+    topic: 13,
+    cat: "t13",
+    tag: "13 • Kommunikáció",
+    source: "uj",
+    trap: false,
+    q: "Mi a különbség a szimplex és a félduplex szenzoros jelátvitel között?",
+    a: "A szimplex egyirányú, a félduplex váltakozó kétirányú.",
+    w: [
+      "A szimplex szimultán kétirányú, a félduplex csak analóg.",
+      "Mindkettő egyszerre ad és vesz azonos csatornán.",
+      "A félduplex csak optikai szálon működik."
+    ],
+    why: "13. előadás 16. dia: szimplex = egyirányú; félduplex = időben megosztott kétirányú; duplex = szimultán kétirányú."
+  },
+  {
+    id: 277,
+    topic: 13,
+    cat: "t13",
+    tag: "13 • Szenzorillesztés",
+    source: "uj",
+    trap: false,
+    q: "Miért előnyös a passzív ellenállásos szenzorok Wheatstone-hidas illesztése?",
+    a: "Nagy pontosságot és jó zavar- és hőkompenzációt ad.",
+    w: [
+      "Közvetlenül optikai fénykábelre csatlakoztatható.",
+      "Csökkenti a szenzor mechanikai tömegét.",
+      "Nincs szüksége semmilyen külső tápfeszültségre."
+    ],
+    why: "13. előadás 9. dia: a hídáramkör kiegyenlítése révén pontos és kiválóan védett a közös módusú zavarokkal szemben."
+  },
+  {
+    id: 278,
+    topic: 13,
+    cat: "t13",
+    tag: "13 • Tömbi MEMS",
+    source: "uj",
+    trap: false,
+    q: "Milyen gyártási eljárással készül a tömbi (bulk) mikromechanikai MEMS gyorsulásérzékelő?",
+    a: "Nedves maratással és anódos bondolással.",
+    w: [
+      "Hullámforrasztással és szitanyomtatással.",
+      "Áldozati rétegen növesztett műanyag fóliával.",
+      "Ólommentes reflow kemencés öntéssel."
+    ],
+    why: "13. előadás 25. dia: tömbi MEMS = szilíciumból nedves kémiai maratás + anódos bondolás (200–400 fF); felületi MEMS = áldozati réteg."
+  },
+  {
+    id: 279,
+    topic: 13,
+    cat: "t13",
+    tag: "13 • MEMS giroszkóp",
+    source: "uj",
+    trap: false,
+    q: "Milyen fizikai erőhatás mérésén alapul a rezgetett MEMS giroszkóp működése?",
+    a: "A Coriolis-erő mérésén.",
+    w: [
+      "A Coulomb-erő mérésén.",
+      "A Hall-feszültség mérésén.",
+      "A Seebeck-effektuson."
+    ],
+    why: "13. előadás 28–29. dia: a rezgetett hangvilla elvű giroszkóp elfordulásakor fellépő Coriolis-erő téríti ki a kapacitív érzékelőt."
+  },
+  {
+    id: 280,
+    topic: 13,
+    cat: "t13",
+    tag: "13 • Térbeli UI (Wii)",
+    source: "uj",
+    trap: false,
+    q: "Milyen optikai eljárást használ a Wiimote az abszolút irányzékkövetéshez a gyorsulásmérő mellett?",
+    a: "IR kamerás háromszögelést.",
+    w: [
+      "Lézeres időrepülési mérést.",
+      "Ultrahangos Doppler-radart.",
+      "Fémérintkezős potenciométert."
+    ],
+    why: "13. előadás 27. dia: a kontroller elején lévő PixArt IR kamera a Sensor Bar két oldalán világító IR LED pontokból háromszögel."
+  },
+  {
+    id: 281,
+    topic: 13,
+    cat: "t13",
+    tag: "13 • Szenzortípusok",
+    source: "uj",
+    trap: false,
+    q: "Mi a különbség a generátor típusú és a modulátor típusú szenzor működése között?",
+    a: "A generátor feszültséget termel, a modulátor jelet módosít.",
+    w: [
+      "A generátor csak digitális jelet ad, a modulátor csak analógot.",
+      "A generátorhoz mindig külön külső tápfeszültség szükséges.",
+      "A modulátor maga állítja elő a tápfeszültséget fényből."
+    ],
+    why: "13. előadás 5. dia: generátor (pl. hőelem) közvetlenül feszültséget ad; modulátor (pl. termisztor) a ráküldött segédjelet módosítja."
+  },
+  {
+    id: 282,
+    topic: 13,
+    cat: "t13",
+    tag: "13 • Integrációs szintek",
+    source: "uj",
+    trap: false,
+    q: "Milyen egységgel bővül az integrált szenzor a 3. integrációs szinten a 2. szintű A/D átalakító után?",
+    a: "Beépített digitális jelfeldolgozóval.",
+    w: [
+      "Analóg RC oszcillátorral.",
+      "Hálózati transzformátorral.",
+      "Külső potenciométeres osztóval."
+    ],
+    why: "13. előadás 13. dia: 1. szint [SE][SC] -> 2. szint [SE][SC][A/D] (busz-kompatibilis) -> 3. szint [SE][SC][A/D][DSP]."
   }
 ];
 
@@ -3324,6 +4884,164 @@ window.DYNAMIC_QUESTION_TEMPLATES = [
         a,
         w,
         why: `P = frac(U^2, R) = frac(${u}^2, ${r}) = ${fmt(p)} W.`
+      };
+    }
+  },
+  // 9. Kondenzátor töltése Q = C · U (Topic 1)
+  {
+    key: "dyn_capacitor_qu",
+    topic: 1,
+    cat: "t01_03",
+    tag: "01 • Kondenzátor töltése (Számolás)",
+    generate() {
+      const cases = [
+        [10, 5], [20, 12], [100, 10], [47, 10], [22, 5], [50, 8]
+      ];
+      const [c, u] = pick(cases);
+      const qVal = c * u;
+      const fmt = (x) => String(x).replace(".", ",");
+      const a = `${qVal} μC`;
+      const w = uniqueWrongs(a, [
+        `${fmt(Number((c / u).toFixed(1)))} μC`,
+        `${fmt(Number((0.5 * c * u * u).toFixed(1)))} μC`,
+        `${qVal * 2} μC`,
+        `${c + u} μC`
+      ]);
+      return {
+        q: `Mekkora elektromos töltést (Q) tárol egy C = ${c} μF kapacitású kondenzátor, ha U = ${u} V feszültségre töltjük fel?`,
+        a,
+        w,
+        why: `Q = C · U = ${c} μF · ${u} V = ${qVal} μC.`
+      };
+    }
+  },
+  // 10. Thevenin -> Norton áramforrás (Topic 4)
+  {
+    key: "dyn_thevenin_norton",
+    topic: 4,
+    cat: "t04",
+    tag: "04 • Thevenin–Norton (Számolás)",
+    generate() {
+      const cases = [
+        [12, 4], [24, 6], [10, 5], [15, 3], [20, 4], [18, 9]
+      ];
+      const [u0, rb] = pick(cases);
+      const i0 = u0 / rb;
+      const a = `I_{0} = ${i0} A, párhuzamos R_{b} = ${rb} Ω`;
+      const w = uniqueWrongs(a, [
+        `I_{0} = ${i0} A, soros R_{b} = ${rb} Ω`,
+        `I_{0} = ${u0 * rb} A, párhuzamos R_{b} = ${rb} Ω`,
+        `I_{0} = ${u0} A, párhuzamos R_{b} = ${i0} Ω`,
+        `I_{0} = ${i0 * 2} A, párhuzamos R_{b} = ${rb * 2} Ω`
+      ]);
+      return {
+        q: `Egy Thevenin-helyettesítőkép adatai: U_{0} = ${u0} V és soros R_{b} = ${rb} Ω. Mekkora az ezzel egyenértékű Norton-helyettesítőkép forrásárama és belső ellenállása?`,
+        a,
+        w,
+        why: `Átalakításnál R_{b} nem változik (${rb} Ω), csak párhuzamos lesz; I_{0} = frac(U_{0}, R_{b}) = frac(${u0}, ${rb}) = ${i0} A.`
+      };
+    }
+  },
+  // 11. Párhuzamos eredő ellenállás (Topic 4)
+  {
+    key: "dyn_parallel_res",
+    topic: 4,
+    cat: "t04",
+    tag: "04 • Párhuzamos eredő (Számolás)",
+    generate() {
+      const cases = [
+        [6, 3], [12, 4], [20, 5], [12, 6], [15, 30], [10, 10], [8, 8]
+      ];
+      const [r1, r2] = pick(cases);
+      const re = (r1 * r2) / (r1 + r2);
+      const a = `${re} kΩ`;
+      const w = uniqueWrongs(a, [
+        `${r1 + r2} kΩ`,
+        `${(r1 + r2) / 2} kΩ`,
+        `${r1 * r2} kΩ`,
+        `${Math.max(1, r1 - r2)} kΩ`,
+        `${re * 2} kΩ`
+      ]);
+      return {
+        q: `Mekkora az eredő ellenállása két párhuzamosan kapcsolt ellenállásnak, ha R_{1} = ${r1} kΩ és R_{2} = ${r2} kΩ?`,
+        a,
+        w,
+        why: `R_{e} = frac(R_{1} · R_{2}, R_{1} + R_{2}) = frac(${r1} · ${r2}, ${r1 + r2}) = ${re} kΩ.`
+      };
+    }
+  },
+  // 12. RL Időállandó számolás (Topic 5)
+  {
+    key: "dyn_rl_tau",
+    topic: 5,
+    cat: "t05",
+    tag: "05 • RL Időállandó (Számolás)",
+    generate() {
+      const cases = [
+        { lLabel: "100 mH", rLabel: "100 Ω", a: "1 ms", w: ["10 ms", "100 μs", "10 s"] },
+        { lLabel: "50 mH", rLabel: "1 kΩ", a: "50 μs", w: ["50 ms", "500 μs", "5 ms"] },
+        { lLabel: "200 mH", rLabel: "50 Ω", a: "4 ms", w: ["10 ms", "400 μs", "250 μs"] },
+        { lLabel: "10 mH", rLabel: "100 Ω", a: "100 μs", w: ["1 ms", "10 μs", "1 s"] }
+      ];
+      const c = pick(cases);
+      return {
+        q: `Mekkora egy soros R–L tag időállandója (τ), ha L = ${c.lLabel} és R = ${c.rLabel}?`,
+        a: c.a,
+        w: c.w,
+        why: `RL tagnál τ = frac(L, R) = frac(${c.lLabel}, ${c.rLabel}) = ${c.a}.`
+      };
+    }
+  },
+  // 13. BJT kollektoráram (Topic 8)
+  {
+    key: "dyn_bjt_ic",
+    topic: 8,
+    cat: "t06_08",
+    tag: "08 • BJT áramerősítés (Számolás)",
+    generate() {
+      const cases = [
+        [20, 100], [50, 100], [25, 200], [40, 150], [30, 200], [10, 250]
+      ];
+      const [ibUa, beta] = pick(cases);
+      const icMa = Number(((ibUa * beta) / 1000).toFixed(1));
+      const fmt = (x) => String(x).replace(".", ",");
+      const a = `${fmt(icMa)} mA`;
+      const w = uniqueWrongs(a, [
+        `${fmt(Number((icMa * 10).toFixed(1)))} mA`,
+        `${fmt(Number((icMa / 10).toFixed(2)))} mA`,
+        `${fmt(Number((beta / ibUa).toFixed(1)))} mA`,
+        `${ibUa + beta} mA`
+      ]);
+      return {
+        q: `Egy aktív tartományban működő BJT bázisárama I_{B} = ${ibUa} μA, áramerősítési tényezője β = ${beta}. Mekkora a kollektoráram (I_{C})?`,
+        a,
+        w,
+        why: `I_{C} = β · I_{B} = ${beta} · ${ibUa} μA = ${beta * ibUa} μA = ${fmt(icMa)} mA.`
+      };
+    }
+  },
+  // 14. SMD ellenálláskód (Topic 12)
+  {
+    key: "dyn_smd_code",
+    topic: 12,
+    cat: "t12",
+    tag: "12 • SMD ellenálláskód (Számolás)",
+    generate() {
+      const cases = [
+        ["103", "10 kΩ", ["103 Ω", "1 kΩ", "100 kΩ"]],
+        ["472", "4,7 kΩ", ["472 Ω", "47 kΩ", "470 Ω"]],
+        ["221", "220 Ω", ["221 Ω", "2,2 kΩ", "22 Ω"]],
+        ["4R7", "4,7 Ω", ["47 Ω", "470 Ω", "0,47 Ω"]],
+        ["100", "10 Ω", ["100 Ω", "1 Ω", "1 kΩ"]],
+        ["333", "33 kΩ", ["333 Ω", "3,3 kΩ", "330 kΩ"]],
+        ["2R2", "2,2 Ω", ["22 Ω", "220 Ω", "0,22 Ω"]]
+      ];
+      const [code, ans, wrongs] = pick(cases);
+      return {
+        q: `Mekkora ellenállásértéket jelöl az SMD ellenállás tokjára nyomtatott „${code}” kód?`,
+        a: ans,
+        w: wrongs,
+        why: `Az SMD ellenálláskódnál az R a tizedesvesszőt jelöli (pl. 4R7 = 4,7 Ω), háromjegyű számnál pedig az utolsó számjegy a 10 hatványa Ω-ban (pl. 472 = 47·10^2 = 4,7 kΩ).`
       };
     }
   }
