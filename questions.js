@@ -69,7 +69,7 @@ window.QUIZ_QUESTIONS = [
       "Országos nagyfeszültségű hálózat.",
       "Internet."
     ],
-    why: "01. előadás 11. dia és Mochi-123: az RFID-kulcs (mint a villogó kártya) kis, olcsó, sorozatgyártott egyszerű rendszer."
+    why: "01. előadás 11. dia: az RFID-kulcs (mint a villogó kártya) kis, olcsó, sorozatgyártott egyszerű rendszer."
   },
   {
     id: 3,
@@ -85,7 +85,7 @@ window.QUIZ_QUESTIONS = [
       "csak negatív mágneses töltések generálhatók.",
       "csak pozitív elektromos töltések generálhatók."
     ],
-    why: "Triboelektromos hatás (vizsga_2024 Q1): két anyag dörzsölésekor töltésszétválasztás (pozitív és negatív elektromos töltés) jön létre."
+    why: "Triboelektromos hatás (2024-es vizsga): két anyag dörzsölésekor töltésszétválasztás (pozitív és negatív elektromos töltés) jön létre."
   },
   {
     id: 4,
@@ -155,7 +155,7 @@ window.QUIZ_QUESTIONS = [
     id: 8,
     topic: 1,
     cat: "t01_03",
-    tag: "01 • Dielektrikum (Mochi-javítás!)",
+    tag: "01 • Dielektrikum",
     source: "vizsga",
     trap: true,
     q: "A relatív dielektromos állandó ...",
@@ -165,7 +165,7 @@ window.QUIZ_QUESTIONS = [
       "akár végtelen is lehet valós anyagok esetében.",
       "értéke mindig 1 és 10 közé esik."
     ],
-    why: "MOCHI-043 HIBÁS volt (végtelent írt)! A 01. előadás 17. diája (bárium-titanát = 1000) és a Mintavizsga Q2 hivatalos kulcsa is az 1 és 1000 közötti értéket adja meg."
+    why: "Figyelem: egyes korábbi hallgatói kártyákban hibásan végtelen szerepelt! A 01. előadás 17. diája (bárium-titanát = 1000) és a Mintavizsga hivatalos kulcsa is az 1 és 1000 közötti értéket adja meg."
   },
   {
     id: 9,
@@ -235,7 +235,7 @@ window.QUIZ_QUESTIONS = [
     id: 13,
     topic: 1,
     cat: "t01_03",
-    tag: "01 • Kondenzátor (Csapda!)",
+    tag: "01 • Kondenzátor",
     source: "vizsga",
     trap: true,
     q: "A kondenzátor kapacitása (C) hogyan függ a (Q) és (U) értékektől?",
@@ -245,13 +245,13 @@ window.QUIZ_QUESTIONS = [
       "Egyenes arányban mindkettőtől.",
       "Fordított arányban (Q) és egyenes arányban (U) értékektől."
     ],
-    why: "VIZSGACSAPDA (Minta ZH0 Q1): fizikailag C = ε·frac(A, d) független Q-tól és U-tól, de mivel nincs független opció, a Moodle kulcs a C = frac(Q, U) mechanikus leolvasását várja."
+    why: "VIZSGACSAPDA (Minta ZH0): fizikailag C = ε·frac(A, d) független Q-tól és U-tól, de mivel nincs független opció, a Moodle kulcs a C = frac(Q, U) mechanikus leolvasását várja."
   },
   {
     id: 14,
     topic: 1,
     cat: "t01_03",
-    tag: "01 • Kondenzátor (Csapda!)",
+    tag: "01 • Kondenzátor",
     source: "vizsga",
     trap: true,
     q: "A kondenzátor töltéstároló képessége egyenesen arányos ...",
@@ -261,7 +261,7 @@ window.QUIZ_QUESTIONS = [
       "a fegyverzetek távolságának négyzetével.",
       "a feszültség négyzetével."
     ],
-    why: "01. előadás 21. dia: C = ε_{0}·ε_{r}·frac(A, d). Megjegyzés: az elovizsga_2023 Q2-ben az „abszolút dielektromos állandó” is szerepelt disztraktorként (az is arányos lenne), de a hivatalos kulcs a fegyverzetek felületét jelöli."
+    why: "01. előadás 21. dia: C = ε_{0}·ε_{r}·frac(A, d). Megjegyzés: a 2023-as elővizsgán az „abszolút dielektromos állandó” is szerepelt disztraktorként (az is arányos lenne), de a hivatalos kulcs a fegyverzetek felületét jelöli."
   },
   {
     id: 15,
@@ -293,7 +293,7 @@ window.QUIZ_QUESTIONS = [
       "F = frac(1, 4·π·ε) · frac(Q_{1}·Q_{2}, r)",
       "F = 4·π·ε · frac(Q_{1}·Q_{2}, r^2)"
     ],
-    why: "01. előadás 16. dia: a régi hallgatói TL;DR hibásan hagyta le az frac(1, 4·π) szorzót és tette felülre ε-t!"
+    why: "01. előadás 16. dia: vigyázat, a régi hallgatói jegyzetekben néha hibásan hiányzott az frac(1, 4·π) szorzó, és ε felülre került!"
   },
   {
     id: 17,
@@ -361,7 +361,7 @@ window.QUIZ_QUESTIONS = [
       "csak mágneses tere van.",
       "nincsen se elektromos, se mágneses tere."
     ],
-    why: "Minta ZH0 Q8 és Mochi-002: az áram járta vezető körül mindkét tér jelen van (feszültségkülönbség -> E, áram -> B/H)."
+    why: "Minta ZH0: az áram járta vezető körül mindkét tér jelen van (feszültségkülönbség -> E, áram -> B/H)."
   },
   {
     id: 21,
@@ -373,9 +373,9 @@ window.QUIZ_QUESTIONS = [
     q: "A mágneses tér nagysága egy egyenes, áramjárta vezető körül ...",
     a: "a távolsággal fordítottan és az árammal egyenesen arányos.",
     w: [
-      "a távolsággal négyzetesen arányos.",
-      "a tekercs menetszámától függ.",
-      "az áramtól független."
+      "a távolsággal és az árammal is egyenesen arányos.",
+      "a távolsággal négyzetesen, az árammal fordítottan arányos.",
+      "a távolságtól független, és csak a vezető hosszától függ."
     ],
     why: "02. előadás: H = frac(I, 2·π·r), tehát az árammal egyenesen arányos, a távolsággal fordítottan (távolodva csökken)."
   },
@@ -399,7 +399,7 @@ window.QUIZ_QUESTIONS = [
     id: 23,
     topic: 2,
     cat: "t01_03",
-    tag: "02 • Permeabilitás (Csapda!)",
+    tag: "02 • Permeabilitás",
     source: "vizsga",
     trap: true,
     q: "A relatív mágneses permeabilitás a mágneses anyag esetében ...",
@@ -409,7 +409,7 @@ window.QUIZ_QUESTIONS = [
       "minden anyagnál pontosan 1.",
       "kizárólag a vezető hosszától függ."
     ],
-    why: "Ferromágneses anyagoknál a telítés és hiszterézis miatt μ_{r} függ a H mágneses térerősségtől (MOCHI-023/058 kulcsa; megjegyzendő, hogy mértékegység nélküli is)."
+    why: "Ferromágneses anyagoknál a telítés és hiszterézis miatt μ_{r} függ a H mágneses térerősségtől (a hivatalos vizsgakulcs ezt várja, bár mértékegység nélküli is)."
   },
   {
     id: 24,
@@ -450,20 +450,20 @@ window.QUIZ_QUESTIONS = [
     tag: "02 • Tekercsfluxus",
     source: "vizsga",
     trap: false,
-    q: "A tekercsfluxus (Ψ) nagysága a tekercs áramától ...",
-    a: "egyenesen arányos.",
+    q: "A tekercsfluxus (Ψ) nagysága a tekercs ...",
+    a: "áramával arányos.",
     w: [
-      "független.",
-      "négyzetesen arányos.",
-      "fordítottan arányos."
+      "áramától független.",
+      "áramával négyzetesen arányos.",
+      "áramával fordítottan arányos."
     ],
-    why: "Minta ZH0 Q5: Ψ = L · I, az árammal lineárisan (egyenesen) arányos."
+    why: "Minta ZH0: Ψ = L · I, az árammal lineárisan (egyenesen) arányos."
   },
   {
     id: 27,
     topic: 2,
     cat: "t01_03",
-    tag: "02 • Tekercsfluxus (Csapda!)",
+    tag: "02 • Tekercsfluxus",
     source: "vizsga",
     trap: true,
     q: "A tekercsfluxus (Ψ) adott áram mellett a tekercs menetszámával (N) ...",
@@ -473,7 +473,7 @@ window.QUIZ_QUESTIONS = [
       "köbösen arányos.",
       "független tőle."
     ],
-    why: "Mivel L = N^2 · μ · frac(A, l) és Ψ = L · I, fix áram mellett Ψ négyzetesen arányos N-nel (MOCHI-054)."
+    why: "Mivel L = N^2 · μ · frac(A, l) és Ψ = L · I, fix áram mellett Ψ négyzetesen arányos N-nel."
   },
   {
     id: 28,
@@ -482,12 +482,12 @@ window.QUIZ_QUESTIONS = [
     tag: "02 • Tekercs",
     source: "vizsga",
     trap: false,
-    q: "A tekercsfluxus mértéke függ ...",
-    a: "a vasmag anyagától.",
+    q: "A tekercsfluxus (Ψ) mértéke ...",
+    a: "a vasmag anyagától függ.",
     w: [
-      "csak a külső hőmérséklettől.",
-      "kizárólag a vezeték színkódjától.",
-      "a tekercs anyagától teljesen független."
+      "csak a külső hőmérséklettől függ.",
+      "kizárólag a vezeték színkódjától függ.",
+      "a vasmag anyagától teljesen független."
     ],
     why: "Ψ = N^2 · μ_{0} · μ_{r} · frac(A, l) · I, tehát a vasmag μ_{r} permeabilitásától erősen függ."
   },
@@ -681,9 +681,9 @@ window.QUIZ_QUESTIONS = [
     q: "Egy vezető ellenállása ...",
     a: "anyagi tulajdonságoktól (pl. fajlagos ellenállás, keresztmetszet, hossz) függ.",
     w: [
-      "az anyagi tulajdonságoktól független.",
-      "a vezetőn átfolyó áramtól függ (ideális esetben).",
-      "kizárólag a vezetőre kapcsolt feszültségtől függ."
+      "az anyagi tulajdonságoktól (fajlagos ellenállás, méretek) teljesen független.",
+      "ideális ohmos esetben kizárólag a vezetőn átfolyó áramerősségtől függ.",
+      "ideális ohmos esetben kizárólag a vezetőre kapcsolt feszültségtől függ."
     ],
     why: "03. előadás: R = ρ · frac(l, A), tehát függ az anyagtól (ρ), hossztól (l) és keresztmetszettől (A)."
   },
@@ -819,7 +819,7 @@ window.QUIZ_QUESTIONS = [
     id: 49,
     topic: 3,
     cat: "t01_03",
-    tag: "03 • Hatásfok (Képletgyűjt.-javítás!)",
+    tag: "03 • Hatásfok",
     source: "uj",
     trap: true,
     q: "Hogyan definiáljuk helyesen egy villamos eszköz vagy energiaátalakító hatásfokát (η)?",
@@ -829,7 +829,7 @@ window.QUIZ_QUESTIONS = [
       "η = P_{hasznos} · P_{befektetett}",
       "η = P_{befektetett} - P_{hasznos}"
     ],
-    why: "03. előadás 20. dia: a régi képletgyűjtemény p.3 és a hallgatói TL;DR hibásan fordítva írta! Valójában mindig Hasznos / Befektetett <= 1."
+    why: "03. előadás 20. dia: vigyázat, több régi hallgatói képletgyűjtemény hibásan fordítva írta! Valójában mindig Hasznos / Befektetett <= 1."
   },
   {
     id: 50,
@@ -961,7 +961,7 @@ window.QUIZ_QUESTIONS = [
       "az egyes ellenállások vezetőképességének összegének reciproka.",
       "az egyes ellenállások vezetőképességének összege."
     ],
-    why: "Soros kapcsolásnál R_{e} = R_{1} + R_{2} + ... (a C opció a soros ellenállások vezetőképességének összegének reciproka lenne, de B a közvetlen definíció)."
+    why: "04. előadás: soros kapcsolásnál az eredő ellenállás az egyes ellenállások összege: R_{e} = R_{1} + R_{2} + ... (a vezetőképességek összegének reciproka a párhuzamos kapcsolás eredője!)."
   },
   {
     id: 58,
@@ -973,9 +973,9 @@ window.QUIZ_QUESTIONS = [
     q: "Két ellenállásos feszültségosztó esetén a leosztás mértékét ...",
     a: "a kimeneten lévő ellenállás és az eredő ellenállás aránya határozza meg.",
     w: [
-      "kizárólag az eredő ellenállás értéke határozza meg.",
-      "kizárólag a bemeneti áram értéke határozza meg.",
-      "a két ellenállás különbsége határozza meg."
+      "kizárólag a két sorba kapcsolt ellenállás eredő összege határozza meg.",
+      "kizárólag a feszültségosztóba befolyó bemeneti áram értéke határozza meg.",
+      "a két ellenállás számtani különbsége és a tápfeszültség szorzata adja meg."
     ],
     why: "04. előadás 7. dia: U_{2} = U · frac(R_{2}, R_{1}+R_{2}) — „Az arány a lényeg!”"
   },
@@ -1249,7 +1249,7 @@ window.QUIZ_QUESTIONS = [
       "30 fok.",
       "180 fok."
     ],
-    why: "vizsga_2024 Q10, orak.pdf p.6: a három fázis szimmetrikusan frac(360°, 3) = 120°-kal van eltolva."
+    why: "2024-es vizsga, előadás táblajegyzet: a három fázis szimmetrikusan frac(360°, 3) = 120°-kal van eltolva."
   },
   {
     id: 76,
@@ -1351,7 +1351,7 @@ window.QUIZ_QUESTIONS = [
       "... kellően lapos a tranziense.",
       "... végtelen ideig tart a jelváltása."
     ],
-    why: "05. előadás 3. dia, vizsga_2024 Q11: az ideális négyszögjel végtelen sok páratlan harmonikusból áll, felfutása végtelen meredek (a valóságban nem megvalósítható)."
+    why: "05. előadás 3. dia, 2024-es vizsga: az ideális négyszögjel végtelen sok páratlan harmonikusból áll, felfutása végtelen meredek (a valóságban nem megvalósítható)."
   },
   {
     id: 82,
@@ -1405,7 +1405,7 @@ window.QUIZ_QUESTIONS = [
     id: 85,
     topic: 5,
     cat: "t05",
-    tag: "05 • Tranziensek (TL;DR-csapda!)",
+    tag: "05 • Tranziensek",
     source: "vizsga",
     trap: true,
     q: "Hirtelen feszültségváltozás esetén (tranziens, t = 0+) a kondenzátor ...",
@@ -1415,7 +1415,7 @@ window.QUIZ_QUESTIONS = [
       "ellenállásként viselkedik.",
       "tekercsként viselkedik."
     ],
-    why: "05. előadás 5. dia: i_{C} = C·frac(Δu_{C}, Δt). Gyors feszültségváltozáskor (és f -> ∞ frekvencián) a kondenzátor rövidzár! (Figyelem: a régi TL;DR félrevezetően általános AC esetnek írta!)"
+    why: "05. előadás 5. dia: i_{C} = C·frac(Δu_{C}, Δt). Gyors feszültségváltozáskor (és f -> ∞ frekvencián) a kondenzátor rövidzár! (Figyelem: egyes régi összefoglalók félrevezetően általános AC esetnek írták!)"
   },
   {
     id: 86,
@@ -1511,7 +1511,7 @@ window.QUIZ_QUESTIONS = [
       "az induktivitásától és veszteségétől függ.",
       "az ellenállás és a kapacitás arányától függ."
     ],
-    why: "05. előadás 8–9. dia, vizsga_2024 Q9: f_{c} = frac(1, 2·π·R·C)."
+    why: "05. előadás 8–9. dia, 2024-es vizsga: f_{c} = frac(1, 2·π·R·C)."
   },
   {
     id: 92,
@@ -1523,11 +1523,11 @@ window.QUIZ_QUESTIONS = [
     q: "A rézvezeték, mint váltakozó jelek átviteli módszere ...",
     a: "nem ideális átviteli közeg: van szűrőhatása, és nem lehet végtelen meredekségű jelalakokat vele átvinni.",
     w: [
-      "ideális átviteli közeg végtelen sávszélességgel.",
-      "van szűrőhatása, de végtelen meredekségű jelalakok átvihetők rajta.",
-      "nincs szűrőhatása, ezért a frekvencia növelésével sem torzít."
+      "ideális átviteli közeg: végtelen sávszélességű, és bármilyen jelalak torzítás nélkül átvihető rajta.",
+      "van ugyan szűrőhatása, de a végtelen meredekségű négyszögjelek is veszteség nélkül átvihetők rajta.",
+      "egyáltalán nincs szűrőhatása, ezért a frekvencia növelésével sem csillapítja a felharmonikusokat."
     ],
-    why: "05. előadás 11. dia, vizsga_2024 Q12: az elosztott L' és C' miatt aluláteresztő szűrőként viselkedik."
+    why: "05. előadás 11. dia, 2024-es vizsga: az elosztott L' és C' miatt aluláteresztő szűrőként viselkedik."
   },
   {
     id: 93,
@@ -1572,8 +1572,8 @@ window.QUIZ_QUESTIONS = [
     a: "Cat 6A (500 MHz sávszélesség)",
     w: [
       "Cat 6 (250 MHz sávszélesség)",
-      "Cat 5e (100 MHz)",
-      "Cat 5 (16 MHz)"
+      "Cat 5e (100 MHz sávszélesség)",
+      "Cat 3 (16 MHz sávszélesség)"
     ],
     why: "05. előadás 12–15. dia: Cat 6 = 250 MHz (10G max 55 m), Cat 6A = 500 MHz (teljes 100 m); az UTP kábel hullámimpedanciája jellemzően 100 Ω."
   },
@@ -1644,7 +1644,7 @@ window.QUIZ_QUESTIONS = [
       "As, Sb",
       "In, Bi"
     ],
-    why: "elovizsga_2023 IMSC Q5: B és Ga is III. csoportú akceptor (P, As, Sb, Bi = V. csoportú donorok!)."
+    why: "2023-as elővizsga IMSC: B és Ga is III. csoportú akceptor (P, As, Sb, Bi = V. csoportú donorok!)."
   },
   {
     id: 99,
@@ -1676,7 +1676,7 @@ window.QUIZ_QUESTIONS = [
       "Kikapcsolt állapot.",
       "Potenciálgát eltűnése."
     ],
-    why: "06. előadás 13. dia, elovizsga_2023 Q14: katód pozitívabb anódnál -> záróirányú előfeszítés."
+    why: "06. előadás 13. dia, 2023-as elővizsga: katód pozitívabb anódnál -> záróirányú előfeszítés."
   },
   {
     id: 101,
@@ -1714,7 +1714,7 @@ window.QUIZ_QUESTIONS = [
     id: 103,
     topic: 6,
     cat: "t06_08",
-    tag: "06 • Speciális diódák (Csapda!)",
+    tag: "06 • Speciális diódák",
     source: "vizsga",
     trap: true,
     q: "Az alábbiak közül melyik diódánál lehet a záróirányt is effektíven használni?",
@@ -1724,7 +1724,7 @@ window.QUIZ_QUESTIONS = [
       "Fotodióda.",
       "Schottky-dióda."
     ],
-    why: "VIZSGACSAPDA (vizsga_2024 Q13): bár a 06. ea 21. dián a fotodióda is záróirányban működik, a hivatalos Moodle kulcs itt egyértelműen a Zener-diódát várja el!"
+    why: "VIZSGACSAPDA (2024-es vizsga): bár a 06. ea 21. dián a fotodióda is záróirányban működik, a hivatalos Moodle kulcs itt egyértelműen a Zener-diódát várja el!"
   },
   {
     id: 104,
@@ -1874,7 +1874,7 @@ window.QUIZ_QUESTIONS = [
     id: 113,
     topic: 8,
     cat: "t06_08",
-    tag: "08 • Darlington (Dia-eltérés!)",
+    tag: "08 • Darlington",
     source: "vizsga",
     trap: true,
     q: "Mekkora lehet jellemzően egy Darlington-kapcsolás áramerősítési tényezője nagyságrendileg?",
@@ -1884,13 +1884,13 @@ window.QUIZ_QUESTIONS = [
       "100",
       "1..5"
     ],
-    why: "FIGYELEM: A régi vizsgabankban/Mochiban a 1000..10000 a kulcs, míg a 08. ea 9. diáján ma 100 000 – 250 000 szerepel (β = β_{1}·β_{2}). Vizsgán válaszd a legnagyobb nagyságrendű opciót!"
+    why: "FIGYELEM: A régi vizsgabankban a 1000..10000 a hivatalos kulcs, míg az újabb 08. előadás 9. diáján már 100 000 – 250 000 szerepel (β = β_{1}·β_{2}). Vizsgán válaszd a legnagyobb nagyságrendű opciót!"
   },
   {
     id: 114,
     topic: 8,
     cat: "t06_08",
-    tag: "08 • Optocsatoló (Csapda!)",
+    tag: "08 • Optocsatoló",
     source: "vizsga",
     trap: true,
     q: "Az optokapcsoló ...",
@@ -1900,7 +1900,7 @@ window.QUIZ_QUESTIONS = [
       "a relét semmilyen szempontból sem helyettesítheti.",
       "közvetlen fémes kontaktust hoz létre."
     ],
-    why: "VIZSGACSAPDA (Mintavizsga Q18): a hivatalos kulcs „B) optikai transzformátorként viselkedik”, de ha megjelenik a „vezetés szempontból leválasztja az áramkör különálló részeit” opció, az a 08/10. dia szerint (galvanikus leválasztás, nincs fémes kapcsolat) tartalmilag szintén igaz!"
+    why: "VIZSGACSAPDA (Mintavizsga Q18): a hivatalos kulcs „optikai transzformátorként viselkedik”, de ha megjelenik a „vezetés szempontból leválasztja az áramkör különálló részeit” opció, az a 08. előadás 10. diája szerint (galvanikus leválasztás, nincs fémes kapcsolat) tartalmilag szintén igaz!"
   },
   {
     id: 115,
@@ -1916,7 +1916,7 @@ window.QUIZ_QUESTIONS = [
       "Bemeneti ellenállása közel nulla.",
       "Egyáltalán nem használjuk kapcsolóüzemben."
     ],
-    why: "08. előadás 18. dia, elovizsga_2023 Q16: „MOSFET: zömében kapcsolóüzemben használják.”"
+    why: "08. előadás 18. dia, 2023-as elővizsga: „MOSFET: zömében kapcsolóüzemben használják.”"
   },
   {
     id: 116,
@@ -1932,7 +1932,7 @@ window.QUIZ_QUESTIONS = [
       "Erősen aszimmetrikus, bázisárammal vezérelt eszköz.",
       "Bemeneti vezérlésénél jelentős teljesítményt igényel."
     ],
-    why: "08. előadás 16–17. dia, vizsga_2024 Q17: feszültségvezérelt, unipoláris (csak egyféle töltéshordozó vezet), kvázi szimmetrikus, elhanyagolható vezérlési teljesítmény."
+    why: "08. előadás 16–17. dia, 2024-es vizsga: feszültségvezérelt, unipoláris (csak egyféle töltéshordozó vezet), kvázi szimmetrikus, elhanyagolható vezérlési teljesítmény."
   },
   {
     id: 117,
@@ -1948,7 +1948,7 @@ window.QUIZ_QUESTIONS = [
       "n-csatornásban lyukak, p-csatornásban elektronok vezetnek.",
       "Csak a gate-en befolyó bázisáram ionjai."
     ],
-    why: "08. előadás 16. dia, Mochi-064: unipoláris eszköz, típusonként egyféle töltéshordozóval."
+    why: "08. előadás 16. dia: unipoláris eszköz, típusonként egyféle töltéshordozóval."
   },
   {
     id: 118,
@@ -1964,7 +1964,7 @@ window.QUIZ_QUESTIONS = [
       "Mindkettőnél a bemeneti ellenállás pontosan nulla.",
       "A BJT kvázi szimmetrikus, a FET erősen aszimmetrikus."
     ],
-    why: "08. előadás 3–4., 16. dia (Mochi-095, 112, 145): BJT áramvezérelt + bipoláris (elektron és lyuk) + aszimmetrikus; FET feszültségvezérelt + unipoláris + közel szimmetrikus."
+    why: "08. előadás 3–4., 16. dia: BJT áramvezérelt + bipoláris (elektron és lyuk) + aszimmetrikus; FET feszültségvezérelt + unipoláris + közel szimmetrikus."
   },
   {
     id: 119,
@@ -1980,7 +1980,7 @@ window.QUIZ_QUESTIONS = [
       "Egyiket sem.",
       "Mindkettőt."
     ],
-    why: "08. előadás 19. dia, elovizsga_2023 Q18: kis statikus fogyasztása és könnyű integrálhatósága miatt a FET (CMOS) az uralkodó."
+    why: "08. előadás 19. dia, 2023-as elővizsga: kis statikus fogyasztása és könnyű integrálhatósága miatt a FET (CMOS) az uralkodó."
   },
   {
     id: 120,
@@ -1996,7 +1996,7 @@ window.QUIZ_QUESTIONS = [
       "U_{low} = 1 V | U_{high} = 2,4 V",
       "U_{low} = 2 V | U_{high} = 4 V"
     ],
-    why: "08. előadás 24. dia, vizsga_2024 Q18: a bemenet 0–0,8 V-ig 0, 2,4–5 V-ig 1 (közötte tiltott)."
+    why: "08. előadás 24. dia, 2024-es vizsga: a bemenet 0–0,8 V-ig 0, 2,4–5 V-ig 1 (közötte tiltott)."
   },
   {
     id: 121,
@@ -2040,9 +2040,9 @@ window.QUIZ_QUESTIONS = [
     q: "Hogyan definiáljuk egy BJT erősítő alsó és felső határfrekvenciáját?",
     a: "Ahol az erősítés a maximum 70%-ára esik vissza.",
     w: [
-      "Ahol az erősítés nullára csökken.",
-      "Ahol az erősítés kétszeresére nő.",
-      "Ahol a kimenet eléri a tápfeszt."
+      "Ahol a feszültségerősítés pontosan nullára csökken.",
+      "Ahol a feszültségerősítés a sávközép kétszeresére nő.",
+      "Ahol a kimeneti jel eléri a teljes tápfeszültséget."
     ],
     why: "08. előadás és 2. mérés: határfrekvencián -3 dB-re, azaz a sávközépi maximum frac(sqrt(2), 2) ≈ 70,7%-ára esik a feszültségerősítés."
   },
@@ -2112,7 +2112,7 @@ window.QUIZ_QUESTIONS = [
       "6",
       "0,025"
     ],
-    why: "09. előadás 6. dia, vizsga_2024 Q20: A = 1 + frac(R_{v}, R_{1}) = 1 + frac(200, 5) = 41."
+    why: "09. előadás 6. dia, 2024-es vizsga: A = 1 + frac(R_{v}, R_{1}) = 1 + frac(200, 5) = 41."
   },
   {
     id: 128,
@@ -2145,7 +2145,7 @@ window.QUIZ_QUESTIONS = [
       "C értéke önmagában",
       "tápfeszültség"
     ],
-    why: "elovizsga_2023 IMSC Q4: a periódusidőt és frekvenciát a τ = R · C időállandó szabja meg."
+    why: "2023-as elővizsga IMSC: a periódusidőt és frekvenciát a τ = R · C időállandó szabja meg."
   },
   {
     id: 130,
@@ -2261,7 +2261,7 @@ window.QUIZ_QUESTIONS = [
       "kizárólag a NAND és a XOR kapu.",
       "kizárólag az inverter."
     ],
-    why: "10. előadás 50–63. dia, vizsga_2024 Q23: CMOS-ból inverter, NAND, NOR, AND, OR, XOR és flip-flop is építhető (ellenállás nélkül)."
+    why: "10. előadás 50–63. dia, 2024-es vizsga: CMOS-ból inverter, NAND, NOR, AND, OR, XOR és flip-flop is építhető (ellenállás nélkül)."
   },
   {
     id: 136,
@@ -2277,7 +2277,7 @@ window.QUIZ_QUESTIONS = [
       "Csak a B állítás igaz.",
       "Pont fordítva igaz: a CMOS mindig fogyaszt, a bipoláris nem."
     ],
-    why: "10. előadás 64–66. dia, elovizsga_2023 Q21: bipoláris SRAM-ban az egyik tranzisztor mindig vezet, míg a CMOS SRAM-ban statikusan nincs DC áramút."
+    why: "10. előadás 64–66. dia, 2023-as elővizsga: bipoláris SRAM-ban az egyik tranzisztor mindig vezet, míg a CMOS SRAM-ban statikusan nincs DC áramút."
   },
   {
     id: 137,
@@ -2286,7 +2286,7 @@ window.QUIZ_QUESTIONS = [
     tag: "10 • CMOS bemeneti szintek",
     source: "uj",
     trap: false,
-    q: "Mik a CMOS bemeneti logikai feszültségszintek U_{t} tápfeszültség esetén (08/25. dia)?",
+    q: "Mik a CMOS bemeneti logikai feszültségszintek U_{t} tápfeszültség esetén?",
     a: "U_{low} <= 25% U_{t} | U_{high} >= 70% U_{t}",
     w: [
       "U_{low} = 0 V | U_{high} = U_{t}",
@@ -2367,7 +2367,7 @@ window.QUIZ_QUESTIONS = [
     id: 142,
     topic: 11,
     cat: "t11",
-    tag: "11 • EMC (Csapda!)",
+    tag: "11 • EMC",
     source: "vizsga",
     trap: true,
     q: "Mit jelent az EMC fogalmi körében az összeférhetőségi tartomány?",
@@ -2393,7 +2393,7 @@ window.QUIZ_QUESTIONS = [
       "harang alakú.",
       "négyzetes alakú."
     ],
-    why: "11. előadás 44. dia, elovizsga_2023 Q24: korai hibák (csökken) -> normál üzem (stagnál) -> elhasználódás (nő) = kádgörbe."
+    why: "11. előadás 44. dia, 2023-as elővizsga: korai hibák (csökken) -> normál üzem (stagnál) -> elhasználódás (nő) = kádgörbe."
   },
   {
     id: 144,
@@ -2409,7 +2409,7 @@ window.QUIZ_QUESTIONS = [
       "Ha egy elem leáll, azonnal átveszi a helyét egy másik.",
       "Az elemek nem fogyasztanak folyamatosan."
     ],
-    why: "11. előadás 31. dia, elovizsga_2023 Q25: soros, redundanciamentes felépítésben egy elem meghibásodása az egész rendszer leállásához vezet."
+    why: "11. előadás 31. dia, 2023-as elővizsga: soros, redundanciamentes felépítésben egy elem meghibásodása az egész rendszer leállásához vezet."
   },
   {
     id: 145,
@@ -2425,7 +2425,7 @@ window.QUIZ_QUESTIONS = [
       "Ha egy elem leáll, a tartalékot be kell kapcsolni (időt vesz igénybe).",
       "Az elemek nem fogyasztanak folyamatosan."
     ],
-    why: "11. előadás 31. dia, vizsga_2024 Q24: a melegtartalék aktív/fogyaszt, így nincs bekapcsolási késleltetés; a nem fogyasztó a hidegtartalék."
+    why: "11. előadás 31. dia, 2024-es vizsga: a melegtartalék aktív/fogyaszt, így nincs bekapcsolási késleltetés; a nem fogyasztó a hidegtartalék."
   },
   {
     id: 146,
@@ -2441,7 +2441,7 @@ window.QUIZ_QUESTIONS = [
       "sematikus terv – layout – gyártófile generálás – szimuláció",
       "szimuláció – sematikus terv – layout – gyártófile generálás"
     ],
-    why: "11. előadás 10. dia, vizsga_2024 Q25: CAE (sematikus + szim.) -> CAD (layout + szim.) -> CAM (gyártófileok)."
+    why: "11. előadás 10. dia, 2024-es vizsga: CAE (sematikus + szim.) -> CAD (layout + szim.) -> CAM (gyártófileok)."
   },
   {
     id: 147,
@@ -2645,9 +2645,9 @@ window.QUIZ_QUESTIONS = [
     q: "Mit jelent az SPC kifejezés a modern elektronikai tömeggyártásban?",
     a: "Statisztikai folyamatszabályozást mérések alapján.",
     w: [
-      "Automatikus röntgenes ellenőrzést.",
-      "Ólommentes forraszpaszta felvitelt.",
-      "Alkatrész-katalogizálási rendszert."
+      "Automatikus röntgenes ellenőrzést rejtett hibákra.",
+      "Ólommentes forraszpaszta felvitelt fém stencillel.",
+      "Alkatrész-katalogizálási rendszert a raktárkészlethez."
     ],
     why: "11. előadás 34. dia: SPC = Statistical Process Control (folyamat-minősítés mérések alapján)."
   },
@@ -2733,13 +2733,13 @@ window.QUIZ_QUESTIONS = [
       "A szilícium chipen belüli fémezési rétegek összeköttetését.",
       "A két nyomtatott áramköri kártya közötti rack-kábelezést."
     ],
-    why: "12. előadás 20. dia, elovizsga_2023 Q26: 1. szint = chip és chiptartó között; 2. szint = chiptartó és szerelőlemez (NYÁK) között."
+    why: "12. előadás 20. dia, 2023-as elővizsga: 1. szint = chip és chiptartó között; 2. szint = chiptartó és szerelőlemez (NYÁK) között."
   },
   {
     id: 164,
     topic: 12,
     cat: "t12",
-    tag: "12 • BGA tokozás (Mochi-javítás!)",
+    tag: "12 • BGA tokozás",
     source: "vizsga",
     trap: true,
     q: "Általánosságban hány kivezetése lehet nagyságrendileg egy BGA tokozású alkatrésznek? (Legfeljebb)",
@@ -2749,7 +2749,7 @@ window.QUIZ_QUESTIONS = [
       "10..20",
       "1000..2000"
     ],
-    why: "MOCHI-070 HIBÁS volt (1000..2000-et írt)! A 12. ea 21. dián BGA = 16–256 kivezetés (az 1000..2000 az LGA-ra igaz!), és mind a Mintavizsga Q26, mind a 2023/2024 vizsga kulcsa 100..200!"
+    why: "Figyelem: több hallgatói kártyában hibásan 1000..2000 szerepelt! A 12. ea 21. dián BGA = 16–256 kivezetés (az 1000..2000 az LGA-ra igaz!), és a Mintavizsga, valamint a 2023/2024 vizsga kulcsa is 100..200!"
   },
   {
     id: 165,
@@ -2765,7 +2765,7 @@ window.QUIZ_QUESTIONS = [
       "210 °C",
       "220 °C"
     ],
-    why: "12. előadás 36. dia, vizsga_2024 Q27: a SAC ólommentes forrasz olvadáspontja ~217–221 °C, a reflow kemence csúcshőmérséklete 230–255 °C (~250 °C)."
+    why: "12. előadás 36. dia, 2024-es vizsga: a SAC ólommentes forrasz olvadáspontja ~217–221 °C, a reflow kemence csúcshőmérséklete 230–255 °C (~250 °C)."
   },
   {
     id: 166,
@@ -2782,7 +2782,7 @@ window.QUIZ_QUESTIONS = [
       "12",
       "48"
     ],
-    why: "12. előadás 8. dia, elovizsga_2023 IMSC Q3: E6 (±20%), E12 (±10%), E24 (±5%), E48 (±2%), E96 (±1%), E192 (±0,5%)."
+    why: "12. előadás 8. dia, 2023-as elővizsga IMSC: E6 (±20%), E12 (±10%), E24 (±5%), E48 (±2%), E96 (±1%), E192 (±0,5%)."
   },
   {
     id: 167,
@@ -2898,7 +2898,7 @@ window.QUIZ_QUESTIONS = [
       "Félduplex.",
       "Egyiket sem."
     ],
-    why: "13. előadás 16. dia, vizsga_2024 Q28: szimplex = egyirányú; félduplex = megosztott; duplex = szimultán kétirányú."
+    why: "13. előadás 16. dia, 2024-es vizsga: szimplex = egyirányú; félduplex = megosztott; duplex = szimultán kétirányú."
   },
   {
     id: 173,
@@ -2914,7 +2914,7 @@ window.QUIZ_QUESTIONS = [
       "Árok/membrán technológiával.",
       "Konzolra függesztett mozgó tömeg technológiával."
     ],
-    why: "13. előadás 25–26. dia, elovizsga_2023 Q29: áldozati rétegen poliszilícium marással készülő fésűs szerkezet = felületi mikromechanika."
+    why: "13. előadás 25–26. dia, 2023-as elővizsga: áldozati rétegen poliszilícium marással készülő fésűs szerkezet = felületi mikromechanika."
   },
   {
     id: 174,
@@ -2946,13 +2946,13 @@ window.QUIZ_QUESTIONS = [
       "4",
       "3"
     ],
-    why: "13. előadás 27–30. dia, vizsga_2024 Q30: 3 tengely gyorsulás + 3 tengely forgás (giroszkóp) = 6 tengely."
+    why: "13. előadás 27–30. dia, 2024-es vizsga: 3 tengely gyorsulás + 3 tengely forgás (giroszkóp) = 6 tengely."
   },
   {
     id: 176,
     topic: 13,
     cat: "t13",
-    tag: "13 • Szenzorfúzió (Mochi-javítás!)",
+    tag: "13 • Szenzorfúzió",
     source: "vizsga",
     trap: true,
     q: "A giroszkóp és a gyorsulásérzékelő szenzorfúziójánál melyik érzékelési tartományon melyik szenzor jelét alkalmazza a fúziós algoritmus?",
@@ -2962,7 +2962,7 @@ window.QUIZ_QUESTIONS = [
       "A gyorsulásérzékelőt a döntés/forgatáshoz, a giroszkópot a további finom mozgások követéséhez alkalmazza.",
       "A giroszkópot az ütések, hirtelen mozdulatok követésére, a gyorsulásérzékelőt csak a finommozgatáshoz alkalmazza."
     ],
-    why: "KRITIKUS MOCHI-017 HIBA VOLT! A 13. előadás 30. dián és az elovizsga_2023 Q30-on is a GIROSZKÓP pontosabb a döntés/elfordulás (<0,5 Hz) mérésében, a GYORSULÁSMÉRŐ pedig a hirtelen, sebes mozgásoknál (>0,5 Hz)!"
+    why: "Figyelem: korábbi hallgatói kártyákban ez pontosan fordítva szerepelt! A 13. előadás 30. dián és a 2023-as elővizsgán is a GIROSZKÓP pontosabb a döntés/elfordulás (<0,5 Hz) mérésében, a GYORSULÁSMÉRŐ pedig a hirtelen, sebes mozgásoknál (>0,5 Hz)!"
   },
   {
     id: 177,
@@ -2979,7 +2979,7 @@ window.QUIZ_QUESTIONS = [
       "MV",
       "μV"
     ],
-    why: "13. előadás 21. dia, elovizsga_2023 IMSC Q1: Seebeck-effektus, pl. K-típusnál az ábrán 40,0 mV."
+    why: "13. előadás 21. dia, 2023-as elővizsga IMSC: Seebeck-effektus, pl. K-típusnál az ábrán 40,0 mV."
   },
   {
     id: 178,
@@ -2996,7 +2996,7 @@ window.QUIZ_QUESTIONS = [
       "3",
       "4"
     ],
-    why: "13. előadás 13. dia, elovizsga_2023 IMSC Q2: a 2. integrációs szint ([SE][SC][A/D]) tartalmazza az A/D átalakítót, innentől digitális, adatbusz-kompatibilis."
+    why: "13. előadás 13. dia, 2023-as elővizsga IMSC: a 2. integrációs szint ([SE][SC][A/D]) tartalmazza az A/D átalakítót, innentől digitális, adatbusz-kompatibilis."
   },
   {
     id: 179,
@@ -3810,7 +3810,7 @@ window.QUIZ_QUESTIONS = [
     tag: "08 • Logikai szintek",
     source: "uj",
     trap: false,
-    q: "Mik a TTL (5 V) áramkörök kimeneti logikai feszültségszintjei a 08. előadás szerint?",
+    q: "Mik a TTL (5 V) áramkörök kimeneti logikai feszültségszintjei?",
     a: "U_{low}: 0–0,4 V | U_{high}: 4,5–5 V",
     w: [
       "U_{low}: 0–0,8 V | U_{high}: 2,4–5 V",
@@ -3914,7 +3914,7 @@ window.QUIZ_QUESTIONS = [
       "A_{u} = ∞, oszcillátor építésére szolgál.",
       "A_{u} = 0,5, feszültségosztásra szolgál."
     ],
-    why: "09. előadás: közvetlen negatív visszacsatolással (R_{v} = 0) U_{ki} = U_{be}, nagy bemeneti és kicsi kimeneti ellenállással illeszt."
+    why: "09. előadás: közvetlen negatív visszacsatolással (R_{v} = 0, R_{1} -> ∞) U_{ki} = U_{be}, nagy bemeneti és kicsi kimeneti ellenállással illeszt."
   },
   {
     id: 240,
@@ -3988,14 +3988,14 @@ window.QUIZ_QUESTIONS = [
     source: "imsc",
     imsc: true,
     trap: false,
-    q: "Mekkora egy szimmetrikus ±U_{t} táplálású Schmitt-trigger átbillenési küszöbszintje?",
+    q: "Mekkora az invertáló hiszterézises komparátor (Schmitt-trigger, R_{1} a földre, R_{v} a kimenetre kötve) átbillenési küszöbszintje ±U_{t} tápfeszültségnél?",
     a: "±U_{t} · frac(R_{1}, R_{1} + R_{v})",
     w: [
       "±U_{t} · frac(R_{v}, R_{1})",
       "±U_{t} · (1 + frac(R_{v}, R_{1}))",
       "±U_{t} · frac(R_{1}, R_{v})"
     ],
-    why: "09. előadás 18–19. dia: a pozitív visszacsatolás egy feszültségosztót alkot a kimenet és a GND között: ±U_{t}·frac(R_{1}, R_{1}+R_{v})."
+    why: "09. előadás 16–17. dia: a pozitív visszacsatolás feszültségosztót alkot a kimenet és a föld között: U_{be}+ = ±U_{t}·frac(R_{1}, R_{1}+R_{v})."
   },
   {
     id: 245,
@@ -4139,7 +4139,7 @@ window.QUIZ_QUESTIONS = [
       "4 inverter, 8 ellenállással.",
       "3 BJT, egy kondenzátorral."
     ],
-    why: "10. előadás 65–66. dia: két keresztbecsatolt CMOS inverter (4 MOS tranzisztor) alkotja a bistabil tárolót."
+    why: "10. előadás 65–66. dia: két keresztbecsatolt CMOS inverter (4 MOS tranzisztor) alkotja a bistabil tárolóhurkot (ehhez kapcsolódik még 2 címző tranzisztor a 6T cellában)."
   },
   {
     id: 254,
@@ -4709,7 +4709,7 @@ window.DYNAMIC_QUESTION_TEMPLATES = [
     tag: "04 • AC RMS / Csúcsérték (Számolás)",
     generate() {
       const cases = [
-        { askPeak: true, eff: 230, peak: 325.3 },
+        { askPeak: true, eff: 230, peak: 325.2 },
         { askPeak: false, eff: 230, peak: 325.2 },
         { askPeak: true, eff: 100, peak: 141.4 },
         { askPeak: false, eff: 100, peak: 141.4 },

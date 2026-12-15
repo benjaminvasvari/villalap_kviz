@@ -372,6 +372,8 @@ if (typeof document !== "undefined") {
   let totalCount = 0;
   let missedIds = new Set();
   let examHistory = [];
+  let examMinutes = 40;
+  let examSourceMode = "mix";
 
   // Aktív vizsga állapot
   let examState = {
@@ -397,6 +399,12 @@ if (typeof document !== "undefined") {
       totalCount = Number(s.totalCount) || 0;
       missedIds = new Set(Array.isArray(s.missedIds) ? s.missedIds : []);
       examHistory = Array.isArray(s.examHistory) ? s.examHistory.slice(0, 8) : [];
+      if (typeof s.examMinutes === "number" && Number.isFinite(s.examMinutes) && s.examMinutes >= 0) {
+        examMinutes = s.examMinutes === 0 ? 0 : Math.min(180, Math.max(1, Math.floor(s.examMinutes)));
+      }
+      if (["mix", "vizsga", "uj"].includes(s.examSourceMode)) {
+        examSourceMode = s.examSourceMode;
+      }
       if (s.theme === "light") document.documentElement.classList.add("light");
     } catch (_) {}
   }
@@ -412,6 +420,8 @@ if (typeof document !== "undefined") {
           totalCount,
           missedIds: [...missedIds],
           examHistory: examHistory.slice(0, 8),
+          examMinutes,
+          examSourceMode,
           theme: document.documentElement.classList.contains("light") ? "light" : "dark"
         })
       );
@@ -523,18 +533,51 @@ if (typeof document !== "undefined") {
   // ==========================================================================
   // 4. MOODLE VIZSGASZIMULÁTOR LOGIKA
   // ==========================================================================
+  function syncExamSetupUI() {
+    const customInput = document.getElementById("exam-custom-mins");
+    const customWrap = document.getElementById("custom-time-wrap");
+    const isPreset = [0, 15, 20, 40, 60].includes(examMinutes);
+
+    document.querySelectorAll(".time-preset-btn").forEach((btn) => {
+      btn.classList.toggle("active", Number(btn.dataset.mins) === examMinutes);
+    });
+    if (customWrap) {
+      customWrap.classList.toggle("is-custom", examMinutes > 0 && !isPreset);
+    }
+    if (customInput && document.activeElement !== customInput) {
+      customInput.value = examMinutes > 0 ? String(examMinutes) : "";
+    }
+
+    document.querySelectorAll(".source-card").forEach((card) => {
+      card.classList.toggle("active", card.dataset.source === examSourceMode);
+    });
+
+    const imscChecked = document.getElementById("exam-include-imsc").checked;
+    const qCount = imscChecked ? 35 : 30;
+    const timeText = examMinutes === 0 ? "időkorlát nélkül" : `${examMinutes} perc`;
+    document.getElementById("btn-start-exam").textContent =
+      `🎲 Vizsga indítása — ${qCount} kérdés • ${timeText}`;
+  }
+
   function renderExamSetupSummary() {
     const vizsgaCount = QUESTIONS.filter((q) => q.source === "vizsga").length;
-    const ujCount = QUESTIONS.filter((q) => q.source === "uj").length;
-    const imscCount = QUESTIONS.filter((q) => q.imsc).length;
-    const trapCount = QUESTIONS.filter((q) => q.trap).length;
     document.getElementById("exam-bank-summary").innerHTML = `
-      <span class="stat-chip">📚 Kérdésbank: ${QUESTIONS.length} kérdés</span>
-      <span class="stat-chip">📝 Múltbeli vizsgák & ZH-k: ${vizsgaCount} db</span>
-      <span class="stat-chip">💡 Előadás & labor: ${ujCount} db</span>
-      <span class="stat-chip">⚡ Véletlen számolástípusok: ${TEMPLATES.length} féle</span>
-      <span class="stat-chip">⚠ Vizsgacsapdák: ${trapCount} db</span>
-      <span class="stat-chip">🏅 IMSC kérdések: ${imscCount} db</span>
+      <div class="bank-stat-card">
+        <span class="bank-stat-val">${QUESTIONS.length} db</span>
+        <span class="bank-stat-lbl">Lektorált kérdés</span>
+      </div>
+      <div class="bank-stat-card">
+        <span class="bank-stat-val">${vizsgaCount} db</span>
+        <span class="bank-stat-lbl">Múltbeli vizsga & ZH</span>
+      </div>
+      <div class="bank-stat-card">
+        <span class="bank-stat-val">${TEMPLATES.length} féle</span>
+        <span class="bank-stat-lbl">Random számolás</span>
+      </div>
+      <div class="bank-stat-card">
+        <span class="bank-stat-val">01–13.</span>
+        <span class="bank-stat-lbl">Előadás & 3 labor</span>
+      </div>
     `;
 
     const hBox = document.getElementById("exam-history-box");
@@ -546,12 +589,13 @@ if (typeof document !== "undefined") {
     hBox.classList.remove("hidden");
     hList.innerHTML = "";
     examHistory.forEach((h, i) => {
+      const gradeCls = h.grade >= 4 ? "grade-pill-good" : h.grade >= 2 ? "grade-pill-mid" : "grade-pill-fail";
       const el = document.createElement("div");
       el.className = "history-chip";
       el.innerHTML = `
         <strong>#${examHistory.length - i}</strong>
         <span>${h.baseEarned}/${h.baseMax} (${h.pct}%)</span>
-        <span class="pill-badge">${h.grade}-es</span>
+        <span class="pill-badge ${gradeCls}">${h.grade}-es</span>
         <span class="stat-muted">${h.timeStr}</span>
       `;
       hList.appendChild(el);
@@ -568,22 +612,35 @@ if (typeof document !== "undefined") {
   function updateTimerDisplay() {
     const el = document.getElementById("exam-timer");
     if (examState.totalSeconds === 0) {
-      el.textContent = "∞ Időkorlát nélkül";
+      el.textContent = "∞ Korlátlan";
       el.className = "timer-pill";
       return;
     }
     el.textContent = formatMMSS(examState.secondsLeft);
     el.className = "timer-pill";
-    if (examState.secondsLeft <= 300) el.classList.add("is-danger");
-    else if (examState.secondsLeft <= 600) el.classList.add("is-warn");
+    const warnSec = Math.min(600, Math.max(60, Math.floor(examState.totalSeconds * 0.25)));
+    const dangerSec = Math.min(300, Math.max(30, Math.floor(examState.totalSeconds * 0.125)));
+    if (examState.secondsLeft <= dangerSec) el.classList.add("is-danger");
+    else if (examState.secondsLeft <= warnSec) el.classList.add("is-warn");
   }
 
   function startNewExam() {
     stopExamTimer();
-    const sourceMode = document.getElementById("exam-source-select").value;
-    const mins = Number(document.getElementById("exam-time-select").value) || 0;
+    const customInput = document.getElementById("exam-custom-mins");
+    if (customInput) {
+      const rawVal = customInput.value.trim();
+      if (rawVal !== "") {
+        const parsed = parseInt(rawVal, 10);
+        if (Number.isFinite(parsed) && parsed >= 1) {
+          examMinutes = Math.min(180, parsed);
+        }
+      }
+    }
+    const sourceMode = examSourceMode;
+    const mins = examMinutes;
     const shuffleOrder = document.getElementById("exam-shuffle-order").checked;
     const includeImsc = document.getElementById("exam-include-imsc").checked;
+    saveState();
 
     examState.items = buildRandomExam({
       questions: QUESTIONS,
@@ -626,6 +683,7 @@ if (typeof document !== "undefined") {
     document.getElementById("exam-results").classList.toggle("hidden", examState.phase !== "results");
 
     if (examState.phase === "setup") {
+      syncExamSetupUI();
       renderExamSetupSummary();
     } else if (examState.phase === "active") {
       renderActiveExamQuestion();
@@ -696,6 +754,15 @@ if (typeof document !== "undefined") {
 
     document.getElementById("exam-answered-count").textContent =
       `Megválaszolva: ${answeredNum} / ${examState.items.length}`;
+    const mobileJump = document.getElementById("exam-mobile-nav-jump");
+    if (mobileJump) {
+      mobileJump.textContent = `▦ ${answeredNum}/${examState.items.length}`;
+    }
+    const progressFill = document.getElementById("exam-progress-fill");
+    if (progressFill) {
+      const pctDone = examState.items.length ? Math.round((answeredNum / examState.items.length) * 100) : 0;
+      progressFill.style.width = `${pctDone}%`;
+    }
   }
 
   function requestExamSubmit() {
@@ -749,7 +816,8 @@ if (typeof document !== "undefined") {
     badge.textContent = s.gradeLabel;
 
     document.getElementById("res-score").textContent = `${s.baseEarned} / ${s.baseMax} pont`;
-    document.getElementById("res-pct").textContent = `${s.pct}% • Idő: ${formatMMSS(examState.elapsedSeconds)}`;
+    const timeLimitPart = examState.totalSeconds > 0 ? ` / ${formatMMSS(examState.totalSeconds)}` : "";
+    document.getElementById("res-pct").textContent = `${s.pct}% • Idő: ${formatMMSS(examState.elapsedSeconds)}${timeLimitPart}`;
 
     const imscNote = document.getElementById("res-imsc-note");
     if (s.imscMax > 0) {
@@ -897,7 +965,7 @@ if (typeof document !== "undefined") {
 
     const fb = document.getElementById("feedback-text");
     fb.className = "feedback-text";
-    fb.innerHTML = `Billentyűparancsok: <kbd>1</kbd>–<kbd>4</kbd> vagy <kbd>A</kbd>–<kbd>D</kbd> válasz, <kbd>Enter</kbd> következő.`;
+    fb.innerHTML = `<span class="desktop-hint">Billentyűparancsok: <kbd>1</kbd>–<kbd>4</kbd> vagy <kbd>A</kbd>–<kbd>D</kbd> válasz, <kbd>Enter</kbd> következő.</span><span class="mobile-hint">Válassz egy választ az azonnali kiértékeléshez!</span>`;
     document.getElementById("btn-next").classList.add("hidden");
     updateStats();
   }
@@ -1017,6 +1085,10 @@ if (typeof document !== "undefined") {
     });
 
     list.innerHTML = "";
+    const countEl = document.getElementById("sheet-count");
+    if (countEl) {
+      countEl.textContent = `${pool.length} kérdés`;
+    }
     if (pool.length === 0) {
       list.innerHTML = `<div class="sheet-item" style="text-align:center;color:var(--muted)">Nincs találat a szűrésre.</div>`;
       return;
@@ -1426,8 +1498,63 @@ if (typeof document !== "undefined") {
     };
     syncThemeText();
 
-    // Vizsga események
+    // Vizsga beállítások & események
+    document.querySelectorAll(".time-preset-btn").forEach((btn) => {
+      btn.onclick = () => {
+        examMinutes = Number(btn.dataset.mins);
+        const customInput = document.getElementById("exam-custom-mins");
+        if (customInput) customInput.value = examMinutes > 0 ? String(examMinutes) : "";
+        saveState();
+        syncExamSetupUI();
+      };
+    });
+
+    const customMinsInput = document.getElementById("exam-custom-mins");
+    customMinsInput.addEventListener("input", () => {
+      const val = customMinsInput.value.trim();
+      if (val === "") return;
+      const n = parseInt(val, 10);
+      if (Number.isFinite(n) && n >= 1) {
+        examMinutes = Math.min(180, n);
+        saveState();
+        syncExamSetupUI();
+      }
+    });
+    const commitCustomMins = () => {
+      const val = customMinsInput.value.trim();
+      if (val === "") {
+        if (examMinutes !== 0) customMinsInput.value = String(examMinutes);
+        syncExamSetupUI();
+        return;
+      }
+      const n = parseInt(val, 10);
+      if (!Number.isFinite(n) || n < 1) {
+        examMinutes = 1;
+      } else {
+        examMinutes = Math.min(180, n);
+      }
+      customMinsInput.value = String(examMinutes);
+      saveState();
+      syncExamSetupUI();
+    };
+    customMinsInput.addEventListener("blur", commitCustomMins);
+    customMinsInput.addEventListener("change", commitCustomMins);
+
+    document.querySelectorAll(".source-card").forEach((card) => {
+      card.onclick = () => {
+        examSourceMode = card.dataset.source;
+        saveState();
+        syncExamSetupUI();
+      };
+    });
+
+    document.getElementById("exam-include-imsc").onchange = syncExamSetupUI;
+
     document.getElementById("btn-start-exam").onclick = startNewExam;
+    document.getElementById("exam-mobile-nav-jump").onclick = () => {
+      const sidebar = document.getElementById("exam-sidebar");
+      if (sidebar) sidebar.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
     document.getElementById("res-new-exam").onclick = startNewExam;
     document.getElementById("res-share-btn").onclick = copyResultSummary;
     document.getElementById("res-back-setup").onclick = () => {
