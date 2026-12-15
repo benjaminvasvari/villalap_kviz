@@ -1426,16 +1426,6 @@ if (typeof document !== "undefined") {
     };
     syncThemeText();
 
-    document.getElementById("btn-reset").onclick = () => {
-      streak = 0;
-      bestStreak = 0;
-      correctCount = 0;
-      totalCount = 0;
-      missedIds.clear();
-      saveState();
-      selectCategory("all");
-    };
-
     // Vizsga események
     document.getElementById("btn-start-exam").onclick = startNewExam;
     document.getElementById("res-new-exam").onclick = startNewExam;
