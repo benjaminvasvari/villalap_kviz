@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#5b8cff" />
+  <meta name="description" content="BME VIK Villamos alapismeretek (BMEVIETAA00) Moodle vizsgaszimulátor 185+ lektorált kérdéssel és véletlenszerű számolásokkal." />
+  <meta property="og:title" content="Villamos Alapismeretek — Moodle Vizsgaszimulátor" />
+  <meta property="og:description" content="30 kérdéses véletlenszerű vizsgaszimuláció, azonnali visszajelzés, képletek és élő jelenlét." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23181c24'/%3E%3Cpath d='M36 10L16 36h14l-2 18 20-26H34l2-18z' fill='%235b8cff'/%3E%3C/svg%3E" />
+  <title>Villamos Alapismeretek — Moodle Vizsgaszimulátor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Fejléc -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-row">
+          <h1>Villamos Alapismeretek — Moodle Vizsgaszimulátor</h1>
+          <span id="live-presence-pill" class="live-pill" title="Valós idejű jelenlét (Supabase vagy helyi böngészőfül-szinkron)">🟢 Helyi mód</span>
+        </div>
+        <p>BMEVIETAA00 • 30 kérdés • 40 perc • Lektorált kérdésbank (01–13. előadás + dinamikus számolások)</p>
+      </div>
+      <div class="header-actions">
+        <div class="mode-tabs" role="tablist">
+          <button class="mode-btn active" data-mode="exam">🎯 Vizsga</button>
+          <button class="mode-btn" data-mode="quiz">⚡ Gyakorló</button>
+          <button class="mode-btn" data-mode="flash">🃏 Kártyák</button>
+          <button class="mode-btn" data-mode="sheet">📖 Kérdésbank</button>
+        </div>
+        <button id="btn-theme" class="icon-btn" title="Téma váltása">☀️ Világos</button>
+        <button id="btn-reset" class="icon-btn" title="Gyakorló statisztika nullázása">↻ Nulláz</button>
+      </div>
+    </header>
+
+    <!-- Kategóriák + Statisztika (Gyakorló / Kártyák / Kérdésbank módokban) -->
+    <div id="practice-controls" class="hidden">
+      <div class="control-bar">
+        <div id="cat-bar" class="cat-bar"></div>
+        <div class="stats">
+          <span class="stat-chip" title="Aktuális hibátlan sorozat (rekord)">
+            🔥 <span id="stat-streak">0</span>
+            <span class="stat-muted">/ <span id="stat-best">0</span></span>
+          </span>
+          <span class="stat-chip" title="Gyakorló találati arány">
+            ✓ <span id="stat-score">0/0 (0%)</span>
+          </span>
+        </div>
+      </div>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- 1. VIZSGA SZIMULÁTOR NÉZET (Moodle stílus)                       -->
+    <!-- ================================================================ -->
+    <section id="view-exam">
+      <!-- 1A. Vizsga indítópanel -->
+      <div id="exam-setup" class="card">
+        <div class="setup-hero">
+          <div>
+            <span class="pill-badge">Éles BME VIK Moodle szimuláció</span>
+            <h2>Indíts egy teljesen véletlenszerű elővizsgát!</h2>
+            <p class="setup-sub">
+              Minden indításkor új <strong>30 kérdéses</strong> vizsgasort sorsolunk ki a 01–13. előadás súlyozása szerint,
+              friss random számolásos feladatokkal és megkevert <strong>A / B / C / D</strong> válaszsorrenddel.
+              Rossz válaszért <strong>nincs pontlevonás</strong> (50% = 2, 60% = 3, 70% = 4, 85% = 5).
+            </p>
+          </div>
+          <button id="btn-start-exam" class="btn-primary btn-lg">
+            🎲 Új véletlen vizsga indítása (30 kérdés, 40 perc)
+          </button>
+        </div>
+
+        <div class="setup-grid">
+          <div class="setup-field">
+            <label for="exam-source-select">Kérdésforrás összeállítása</label>
+            <select id="exam-source-select" class="select-input">
+              <option value="mix" selected>Valós vizsgamix (Éles bank + új diás kérdések + random számolások)</option>
+              <option value="vizsga">Csak éles vizsgabank (Mochi + múltbeli vizsgák/ZH-k)</option>
+              <option value="uj">Csak új / diákból származó kérdések (02–13. ea + laborok)</option>
+            </select>
+          </div>
+          <div class="setup-field">
+            <label for="exam-time-select">Időkorlát</label>
+            <select id="exam-time-select" class="select-input">
+              <option value="40" selected>40 perc (éles vizsga)</option>
+              <option value="20">20 perc (gyorsított sprint)</option>
+              <option value="0">Időkorlát nélkül</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="setup-checks">
+          <label class="check-label">
+            <input type="checkbox" id="exam-shuffle-order" checked />
+            <span>Kérdések sorrendje is teljesen véletlen (Moodle keverés) — kikapcsolva 01 → 13 sorrendben jön</span>
+          </label>
+          <label class="check-label">
+            <input type="checkbox" id="exam-include-imsc" />
+            <span>+5 db 2 pontos IMSC kérdés hozzáadása az IMSC zónába (35 kérdés / 40 pont)</span>
+          </label>
+        </div>
+
+        <div id="exam-bank-summary" class="bank-summary"></div>
+
+        <div id="exam-history-box" class="history-box hidden">
+          <div class="history-header">
+            <h3>Legutóbbi próbavizsgák</h3>
+            <button id="btn-clear-history" class="text-btn">Előzmények törlése</button>
+          </div>
+          <div id="exam-history-list" class="history-list"></div>
+        </div>
+      </div>
+
+      <!-- 1B. Aktív vizsga munkaterület (2 oszlopos Moodle elrendezés) -->
+      <div id="exam-active" class="exam-layout hidden">
+        <main class="card exam-main">
+          <div class="exam-topbar">
+            <div class="exam-q-info">
+              <span id="exam-q-num" class="exam-q-num">Kérdés 1 / 30</span>
+              <span id="exam-q-pts" class="pill-badge">1 pont</span>
+              <span id="exam-q-tag" class="exam-q-tag"></span>
+            </div>
+            <div class="exam-tools">
+              <button id="exam-flag-btn" class="icon-btn" title="Megjelölés ellenőrzésre (F)">
+                ⚑ Megjelölés
+              </button>
+              <div id="exam-timer" class="timer-pill" title="Hátralévő idő">40:00</div>
+            </div>
+          </div>
+
+          <div id="exam-q-prompt" class="question-prompt"></div>
+          <div id="exam-options" class="exam-options"></div>
+
+          <div class="exam-footer">
+            <div class="exam-nav-btns">
+              <button id="exam-prev" class="icon-btn">← Előző</button>
+              <button id="exam-clear" class="icon-btn">Válasz törlése</button>
+              <button id="exam-next" class="btn-primary">Következő →</button>
+            </div>
+            <div class="shortcut-hint">
+              Billentyűk: <kbd>A</kbd>–<kbd>D</kbd> vagy <kbd>1</kbd>–<kbd>4</kbd> válasz, <kbd>←</kbd>/<kbd>→</kbd> léptetés, <kbd>F</kbd> zászló
+            </div>
+          </div>
+        </main>
+
+        <aside class="card exam-sidebar">
+          <div class="sidebar-title">Tesztnavigáció</div>
+          <div id="exam-nav-grid" class="nav-grid"></div>
+          <div class="sidebar-legend">
+            <span><i class="leg-dot leg-ans"></i> Megválaszolt</span>
+            <span><i class="leg-dot leg-empty"></i> Üres</span>
+            <span><i class="leg-dot leg-flag"></i> Megjelölt</span>
+          </div>
+          <div id="exam-answered-count" class="answered-count">Megválaszolva: 0 / 30</div>
+
+          <div id="exam-confirm-box" class="confirm-box hidden">
+            <p id="exam-confirm-msg"></p>
+            <div class="confirm-actions">
+              <button id="exam-confirm-yes" class="btn-success">Igen, leadom</button>
+              <button id="exam-confirm-no" class="icon-btn">Még átnézem</button>
+            </div>
+          </div>
+
+          <button id="exam-submit-btn" class="btn-success btn-full">
+            ✓ Teszt befejezése és leadása
+          </button>
+        </aside>
+      </div>
+
+      <!-- 1C. Vizsga eredmény és részletes kiértékelés -->
+      <div id="exam-results" class="hidden">
+        <div class="card results-hero">
+          <div class="results-main">
+            <div id="res-grade-badge" class="grade-badge">5 — Jeles</div>
+            <div class="results-numbers">
+              <div id="res-score" class="res-score">27 / 30</div>
+              <div id="res-pct" class="res-pct">90% • Idő: 18:42</div>
+              <div id="res-imsc-note" class="res-imsc-note hidden"></div>
+            </div>
+          </div>
+          <div class="results-actions">
+            <button id="res-new-exam" class="btn-primary">🎲 Új véletlen vizsga</button>
+            <button id="res-share-btn" class="icon-btn">📋 Eredmény másolása</button>
+            <button id="res-practice-missed" class="btn-danger hidden">🔥 Elrontottak begyakorlása</button>
+            <button id="res-back-setup" class="icon-btn">⚙ Beállítások</button>
+          </div>
+        </div>
+
+        <div class="card results-breakdown-card">
+          <h3>Témakörönkénti teljesítmény</h3>
+          <div id="res-topic-breakdown" class="breakdown-grid"></div>
+        </div>
+
+        <div class="card">
+          <div class="review-header">
+            <h3>Részletes válasz-kiértékelés</h3>
+            <div id="res-filter-bar" class="cat-bar"></div>
+          </div>
+          <div id="res-review-list" class="review-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- 2. GYAKORLÓ NÉZET (azonnali visszajelzés + ismétlés)             -->
+    <!-- ================================================================ -->
+    <main id="view-quiz" class="card hidden">
+      <div class="card-meta">
+        <span id="q-tag"></span>
+        <span id="q-counter"></span>
+      </div>
+      <div id="q-prompt" class="question-prompt"></div>
+      <div id="options-grid" class="options-grid"></div>
+      <div class="feedback-row">
+        <div id="feedback-text" class="feedback-text"></div>
+        <button id="btn-next" class="btn-primary hidden">Következő →</button>
+      </div>
+    </main>
+
+    <!-- ================================================================ -->
+    <!-- 3. FLASHCARD (KÁRTYA) NÉZET                                      -->
+    <!-- ================================================================ -->
+    <section id="view-flash" class="card hidden">
+      <div class="card-meta">
+        <span id="fc-tag"></span>
+        <span id="fc-counter"></span>
+      </div>
+      <div id="flashcard-body" class="flashcard-body">
+        <div id="fc-question" class="fc-question"></div>
+        <div id="fc-hint" class="fc-hint">
+          Gondold át fejből, majd kattints ide vagy nyomd meg a <kbd>Space</kbd>-t a válaszhoz!
+        </div>
+        <div id="fc-reveal-box" class="hidden">
+          <div class="fc-divider"></div>
+          <div id="fc-answer" class="fc-answer"></div>
+          <div id="fc-why" class="fc-why"></div>
+        </div>
+      </div>
+      <div id="fc-actions" class="fc-actions hidden">
+        <button id="fc-missed" class="btn-danger">✗ Még nem ment (<kbd>1</kbd>)</button>
+        <button id="fc-knew" class="btn-success">✓ Fejből ment (<kbd>2</kbd>)</button>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- 4. KÉRDÉSBANK / KERESŐ NÉZET                                     -->
+    <!-- ================================================================ -->
+    <section id="view-sheet" class="card hidden">
+      <div class="sheet-controls">
+        <input
+          id="sheet-search"
+          class="search-input"
+          type="search"
+          placeholder="Keresés kérdések, fogalmak vagy magyarázatok között (pl. BGA, giroszkóp, CMOS, Zener, Weibull)..."
+        />
+        <select id="sheet-source-filter" class="select-input sheet-select">
+          <option value="all">Minden forrás</option>
+          <option value="vizsga">Éles vizsgabank + Mochi</option>
+          <option value="uj">Új diás / labor kérdések</option>
+          <option value="imsc">IMSC kérdések</option>
+          <option value="trap">Csapdák & Mochi-javítások</option>
+        </select>
+      </div>
+      <div id="sheet-list" class="sheet-list"></div>
+    </section>
+
+    <footer class="footer-note">
+      Online (Vercel) & offline (<code>file://</code>) használatra kész • Lektorált kérdésbank: <code>questions.js</code> • Ponthatárok: 50% (2), 60% (3), 70% (4), 85% (5)
+    </footer>
+  </div>
+
+  <div id="live-toast" class="live-toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="live-config.js"></script>
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
