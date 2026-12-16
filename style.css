@@ -1066,6 +1066,38 @@ button,
   background: color-mix(in srgb, var(--error) 16%, var(--surface));
 }
 
+.results-hero.is-grade-five {
+  border-color: color-mix(in srgb, var(--success) 55%, var(--border));
+  background:
+    radial-gradient(480px 180px at 14% 20%, color-mix(in srgb, var(--success) 16%, transparent), transparent 72%),
+    var(--surface);
+  box-shadow: 0 14px 40px color-mix(in srgb, var(--success) 18%, rgba(0, 0, 0, 0.35));
+}
+
+.grade-badge.is-grade-five {
+  cursor: pointer;
+  border-color: color-mix(in srgb, #facc15 55%, var(--success));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--success) 25%, transparent), 0 8px 20px color-mix(in srgb, var(--success) 20%, transparent);
+  animation: gradeFivePop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes gradeFivePop {
+  0% {
+    transform: scale(0.72) rotate(-4deg);
+    opacity: 0;
+  }
+  55% {
+    transform: scale(1.1) rotate(2deg);
+    opacity: 1;
+  }
+  80% {
+    transform: scale(0.97) rotate(-1deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
 .res-score {
   font-size: 1.5rem;
   font-weight: 800;
@@ -1565,6 +1597,15 @@ sub {
 #res-share-btn.is-copied {
   border-color: var(--success);
   color: var(--success);
+}
+
+.celebration-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 100;
 }
 
 /* ========================================================================== */

@@ -805,15 +805,34 @@ if (typeof document !== "undefined") {
     renderExamPhase();
     syncPresenceMode();
     broadcastExamFinished(summary);
+    if (typeof window !== "undefined" && window.scrollTo) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    if (summary.grade === 5) {
+      launchGradeFiveCelebration();
+    }
   }
 
   function renderExamResults() {
     const s = examState.lastSummary;
     if (!s) return;
 
+    const isFive = s.grade === 5;
+    const heroCard = document.getElementById("res-hero-card");
+    if (heroCard) {
+      heroCard.classList.toggle("is-grade-five", isFive);
+    }
+
     const badge = document.getElementById("res-grade-badge");
-    badge.className = `grade-badge ${s.gradeClass}`;
-    badge.textContent = s.gradeLabel;
+    badge.className = `grade-badge ${s.gradeClass}${isFive ? " is-grade-five" : ""}`;
+    badge.textContent = isFive ? `🏆 ${s.gradeLabel}` : s.gradeLabel;
+    if (isFive) {
+      badge.title = "Kattints az ünneplés újrajátszásához!";
+      badge.onclick = launchGradeFiveCelebration;
+    } else {
+      badge.title = "";
+      badge.onclick = null;
+    }
 
     document.getElementById("res-score").textContent = `${s.baseEarned} / ${s.baseMax} pont`;
     const timeLimitPart = examState.totalSeconds > 0 ? ` / ${formatMMSS(examState.totalSeconds)}` : "";
@@ -1475,6 +1494,211 @@ if (typeof document !== "undefined") {
       } catch (e) {}
       document.body.removeChild(ta);
     }
+  }
+
+  // ==========================================================================
+  // 8B. JELES (5-ÖS) FULLSCREEN RÉSZECSKE-ÜNNEPLÉS (HANG NÉLKÜL)
+  // ==========================================================================
+  let celebrationRafId = null;
+  let celebrationTimers = [];
+  let celebrationResizeHandler = null;
+
+  function launchGradeFiveCelebration() {
+    const canvas = document.getElementById("celebration-canvas");
+    if (!canvas || typeof canvas.getContext !== "function") return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    if (celebrationRafId !== null) {
+      cancelAnimationFrame(celebrationRafId);
+      celebrationRafId = null;
+    }
+    celebrationTimers.forEach((t) => clearTimeout(t));
+    celebrationTimers = [];
+    if (celebrationResizeHandler) {
+      window.removeEventListener("resize", celebrationResizeHandler);
+      celebrationResizeHandler = null;
+    }
+
+    canvas.classList.remove("hidden");
+
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const resizeCanvas = () => {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.floor(width * dpr));
+      canvas.height = Math.max(1, Math.floor(height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resizeCanvas();
+    celebrationResizeHandler = resizeCanvas;
+    window.addEventListener("resize", celebrationResizeHandler);
+
+    const palette = ["#22c55e", "#facc15", "#5b8cff", "#38bdf8", "#f472b6", "#a855f7", "#fb923c", "#4ade80"];
+    const scale = width < 640 ? 0.65 : 1;
+    const particles = [];
+    const shockwaves = [];
+    let pendingWaves = 3;
+
+    const rand = (min, max) => min + Math.random() * (max - min);
+
+    const spawnBurst = (x, y, count, angleMinDeg, angleMaxDeg, speedMin, speedMax) => {
+      for (let i = 0; i < count; i++) {
+        const angle = (rand(angleMinDeg, angleMaxDeg) * Math.PI) / 180;
+        const speed = rand(speedMin, speedMax);
+        const roll = Math.random();
+        const shape = roll < 0.58 ? "ribbon" : roll < 0.82 ? "star" : "circle";
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          shape,
+          size: shape === "ribbon" ? rand(7, 13) : shape === "star" ? rand(5, 9) : rand(3, 6),
+          aspect: rand(0.45, 0.72),
+          tilt: rand(0, Math.PI * 2),
+          tiltSpeed: rand(-0.22, 0.22),
+          rotation: rand(0, Math.PI * 2),
+          rotSpeed: rand(-0.14, 0.14),
+          wobble: rand(0, Math.PI * 2),
+          wobbleSpeed: rand(0.05, 0.12),
+          life: 0,
+          maxLife: rand(125, 210)
+        });
+      }
+    };
+
+    const drawStar = (c, outerR) => {
+      const innerR = outerR * 0.42;
+      c.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const r = i % 2 === 0 ? outerR : innerR;
+        const a = (i * Math.PI) / 4;
+        if (i === 0) c.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+        else c.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+      }
+      c.closePath();
+      c.fill();
+    };
+
+    // 1. ütem ("DÜ-"): kétoldali alsó ágyúk
+    spawnBurst(width * 0.04, height * 0.78, Math.round(75 * scale), -72, -38, 12, 22);
+    spawnBurst(width * 0.96, height * 0.78, Math.round(75 * scale), -142, -108, 12, 22);
+
+    // 2. ütem ("-DŰ!"): központi robbanás + arany-zöld lökéshullám
+    celebrationTimers.push(
+      setTimeout(() => {
+        pendingWaves--;
+        spawnBurst(width * 0.5, height * 0.3, Math.round(95 * scale), 0, 360, 5, 17);
+        shockwaves.push({
+          x: width * 0.5,
+          y: height * 0.3,
+          r: 12,
+          maxR: Math.min(width, height) * 0.36,
+          alpha: 0.85,
+          color: "#facc15"
+        });
+      }, 220)
+    );
+
+    // 3. és 4. csillag-ráadás tűzijáték
+    celebrationTimers.push(
+      setTimeout(() => {
+        pendingWaves--;
+        spawnBurst(width * 0.26, height * 0.24, Math.round(45 * scale), 0, 360, 4, 13);
+      }, 620)
+    );
+    celebrationTimers.push(
+      setTimeout(() => {
+        pendingWaves--;
+        spawnBurst(width * 0.74, height * 0.24, Math.round(45 * scale), 0, 360, 4, 13);
+      }, 980)
+    );
+
+    let lastTs = performance.now();
+    const tick = (now) => {
+      const dtMs = Math.min(48, Math.max(4, now - lastTs));
+      lastTs = now;
+      const dt = dtMs / 16.6667;
+      const drag = Math.pow(0.982, dt);
+
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = shockwaves.length - 1; i >= 0; i--) {
+        const sw = shockwaves[i];
+        sw.r += (sw.maxR - sw.r) * Math.min(0.45, 0.11 * dt) + 2.2 * dt;
+        sw.alpha -= 0.024 * dt;
+        if (sw.alpha <= 0 || sw.r >= sw.maxR) {
+          shockwaves.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, sw.alpha);
+        ctx.strokeStyle = sw.color;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.life += dt;
+        if (p.life >= p.maxLife || p.y > height + 50) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        p.wobble += p.wobbleSpeed * dt;
+        p.tilt += p.tiltSpeed * dt;
+        p.rotation += p.rotSpeed * dt;
+        p.vx = p.vx * drag + Math.sin(p.wobble) * 0.12 * dt;
+        p.vy = p.vy * drag + 0.22 * dt;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+
+        const lifeRatio = p.life / p.maxLife;
+        const alpha = lifeRatio > 0.72 ? Math.max(0, 1 - (lifeRatio - 0.72) / 0.28) : 1;
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rotation);
+        ctx.fillStyle = p.color;
+
+        if (p.shape === "ribbon") {
+          const h = p.size * p.aspect * Math.cos(p.tilt);
+          ctx.fillRect(-p.size * 0.5, -h * 0.5, p.size, h);
+        } else if (p.shape === "star") {
+          drawStar(ctx, p.size);
+        } else {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      if (particles.length > 0 || shockwaves.length > 0 || pendingWaves > 0) {
+        celebrationRafId = requestAnimationFrame(tick);
+      } else {
+        ctx.clearRect(0, 0, width, height);
+        canvas.classList.add("hidden");
+        celebrationRafId = null;
+        if (celebrationResizeHandler) {
+          window.removeEventListener("resize", celebrationResizeHandler);
+          celebrationResizeHandler = null;
+        }
+      }
+    };
+
+    celebrationRafId = requestAnimationFrame(tick);
   }
 
   // ==========================================================================
