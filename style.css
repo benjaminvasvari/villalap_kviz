@@ -683,6 +683,138 @@ button,
   color: var(--muted);
 }
 
+/* Community Exam Statistics */
+.community-stats-box {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.res-community-card {
+  margin-bottom: 16px;
+}
+
+.comm-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.comm-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.comm-title-row h3 {
+  margin: 0;
+  font-size: 0.96rem;
+}
+
+.comm-visitors-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.comm-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  margin: 12px 0 14px;
+}
+
+.comm-kpi {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.comm-kpi-val {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.comm-kpi-lbl {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.comm-grade-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.grade-row {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) 88px;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 8px;
+  border-radius: 9px;
+  font-size: 0.84rem;
+}
+
+.grade-row.is-user-grade {
+  background: color-mix(in srgb, var(--primary) 14%, var(--surface-2));
+  border: 1px solid color-mix(in srgb, var(--primary) 45%, var(--border));
+}
+
+.grade-row-label {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.grade-bar-track {
+  height: 9px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.grade-row.is-user-grade .grade-bar-track {
+  background: var(--surface);
+}
+
+.grade-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.g-fill-5 { background: var(--success); }
+.g-fill-4 { background: var(--primary); }
+.g-fill-3 { background: #38bdf8; }
+.g-fill-2 { background: var(--warning); }
+.g-fill-1 { background: var(--error); }
+
+.grade-row-count {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.81rem;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.comm-note {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
 /* Exam History */
 .history-box {
   margin-top: 20px;
@@ -1775,6 +1907,14 @@ sub {
   }
   .bank-summary {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .comm-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grade-row {
+    grid-template-columns: 96px minmax(0, 1fr) 78px;
+    gap: 7px;
+    font-size: 0.8rem;
   }
   .question-prompt,
   .fc-question {

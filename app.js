@@ -375,6 +375,8 @@ if (typeof document !== "undefined") {
   let examMinutes = 40;
   let examSourceMode = "mix";
   let analyticsReady = false;
+  let communityStats = null;
+  let lastExamQualifiedForStats = true;
 
   function trackVirtualPageview(path) {
     if (!analyticsReady) return;
@@ -821,8 +823,8 @@ if (typeof document !== "undefined") {
     renderCats();
     renderExamPhase();
     syncPresenceMode();
-    broadcastExamFinished(summary);
     trackVirtualPageview("/vizsga-eredmeny");
+    submitCommunityExamResult(summary);
     if (typeof window !== "undefined" && window.scrollTo) {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -894,6 +896,7 @@ if (typeof document !== "undefined") {
 
     renderReviewFilters();
     renderReviewList();
+    renderCommunityStats();
   }
 
   function renderReviewFilters() {
@@ -1193,20 +1196,135 @@ if (typeof document !== "undefined") {
     return `${os}|${scr}|${tz}`;
   }
 
+  function renderGradeBarsHTML(stats, highlightGrade = null, emptyNote = "") {
+    const gMap = (stats && stats.grades) || {};
+    const total = Number((stats && stats.totalExams) || 0);
+    const defs = [
+      { grade: 5, label: "5 — Jeles" },
+      { grade: 4, label: "4 — Jó" },
+      { grade: 3, label: "3 — Közepes" },
+      { grade: 2, label: "2 — Elégséges" },
+      { grade: 1, label: "1 — Elégtelen" }
+    ];
+    const counts = defs.map((d) => Number(gMap[String(d.grade)] || 0));
+    const maxCount = Math.max(1, ...counts);
+
+    let html = defs
+      .map((d, idx) => {
+        const c = counts[idx];
+        const sharePct = total > 0 ? Math.round((c / total) * 100) : 0;
+        const barPct = total > 0 && c > 0 ? Math.max(4, Math.round((c / maxCount) * 100)) : 0;
+        const activeCls = highlightGrade === d.grade ? " is-user-grade" : "";
+        return `
+          <div class="grade-row${activeCls}">
+            <span class="grade-row-label">${d.label}</span>
+            <div class="grade-bar-track">
+              <div class="grade-bar-fill g-fill-${d.grade}" style="width:${barPct}%"></div>
+            </div>
+            <span class="grade-row-count">${c} db • ${sharePct}%</span>
+          </div>
+        `;
+      })
+      .join("");
+
+    if (emptyNote) {
+      html += `<div class="comm-note">${emptyNote}</div>`;
+    }
+    return html;
+  }
+
+  function renderCommunityStats() {
+    const setupBox = document.getElementById("community-stats-box");
+    const resBox = document.getElementById("res-community-box");
+    if (!communityStats) {
+      if (setupBox) setupBox.classList.add("hidden");
+      if (resBox) resBox.classList.add("hidden");
+      return;
+    }
+
+    const totalExams = Number(communityStats.totalExams || 0);
+    const uniqueVisitors = Number(communityStats.uniqueVisitors || 0);
+    const avgPct = Number(communityStats.avgPct || 0);
+    const avgGrade = Number(communityStats.avgGrade || 0);
+    const passRatePct = Number(communityStats.passRatePct || 0);
+    const avgSeconds = Number(communityStats.avgSeconds || 0);
+
+    if (setupBox) {
+      setupBox.classList.remove("hidden");
+      const visitorsLbl = document.getElementById("comm-visitors-label");
+      if (visitorsLbl) {
+        visitorsLbl.textContent = `👥 ${uniqueVisitors} egyedi látogató`;
+      }
+      const kpiGrid = document.getElementById("comm-kpi-grid");
+      if (kpiGrid) {
+        kpiGrid.innerHTML = `
+          <div class="comm-kpi">
+            <span class="comm-kpi-val">${totalExams} db</span>
+            <span class="comm-kpi-lbl">Leadott vizsga</span>
+          </div>
+          <div class="comm-kpi">
+            <span class="comm-kpi-val">${totalExams > 0 ? `${avgPct}%` : "–"}</span>
+            <span class="comm-kpi-lbl">Átlagos eredmény</span>
+          </div>
+          <div class="comm-kpi">
+            <span class="comm-kpi-val">${totalExams > 0 ? `${avgGrade.toFixed(2)}` : "–"}</span>
+            <span class="comm-kpi-lbl">Átlagjegy</span>
+          </div>
+          <div class="comm-kpi">
+            <span class="comm-kpi-val">${totalExams > 0 ? `${passRatePct}% • ${formatMMSS(avgSeconds)}` : "–"}</span>
+            <span class="comm-kpi-lbl">Átment • Átlagidő</span>
+          </div>
+        `;
+      }
+      const gradeBars = document.getElementById("comm-grade-bars");
+      if (gradeBars) {
+        const note = totalExams === 0 ? "Még nincs rögzített vizsga — írj egyet elsőként!" : "";
+        gradeBars.innerHTML = renderGradeBarsHTML(communityStats, null, note);
+      }
+    }
+
+    if (resBox) {
+      const s = examState.lastSummary;
+      if (examState.phase === "results" && s) {
+        resBox.classList.remove("hidden");
+        const cmpEl = document.getElementById("res-comm-compare");
+        if (cmpEl) {
+          if (totalExams > 0) {
+            const diff = Math.round((s.pct - avgPct) * 10) / 10;
+            const diffStr = diff > 0 ? `+${diff}% az átlag felett` : diff < 0 ? `${diff}% az átlaghoz képest` : "Pont a közösségi átlag";
+            cmpEl.textContent = `${totalExams} vizsga • Átlag: ${avgPct}% (${diffStr})`;
+          } else {
+            cmpEl.textContent = "Közösségi megoszlás";
+          }
+        }
+        const resBars = document.getElementById("res-comm-grade-bars");
+        if (resBars) {
+          const note = !lastExamQualifiedForStats
+            ? "Legalább 5 megválaszolt kérdés és 10 mp szükséges a közösségi statisztikába kerüléshez."
+            : "";
+          resBars.innerHTML = renderGradeBarsHTML(communityStats, s.grade, note);
+        }
+      } else {
+        resBox.classList.add("hidden");
+      }
+    }
+  }
+
   async function resolveVisitorId(cfg) {
     const sig = getDeviceSignature();
     const cacheKey = `villalap_net_vid_${sig}`;
+    let cachedVid = null;
     try {
       const cached = sessionStorage.getItem(cacheKey);
-      if (cached && cached.startsWith("v_")) return cached;
+      if (cached && cached.startsWith("v_")) cachedVid = cached;
     } catch (e) {}
 
     const baseUrl = String(cfg.supabaseUrl || "").trim().replace(/\/+$/, "");
     const anonKey = String(cfg.supabaseAnonKey || "").trim();
-    if (!baseUrl || !anonKey) return getPersistentLocalVisitorId();
+    if (!baseUrl || !anonKey) return cachedVid || getPersistentLocalVisitorId();
 
     const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-    const timer = controller ? setTimeout(() => controller.abort(), 2500) : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 3000) : null;
     try {
       const res = await fetch(`${baseUrl}/functions/v1/visitor-id`, {
         method: "POST",
@@ -1214,11 +1332,15 @@ if (typeof document !== "undefined") {
           "Content-Type": "application/json",
           apikey: anonKey
         },
-        body: JSON.stringify({ sig }),
+        body: JSON.stringify({ sig, action: "visit" }),
         signal: controller ? controller.signal : undefined
       });
       if (res.ok) {
         const data = await res.json();
+        if (data && data.stats) {
+          communityStats = data.stats;
+          renderCommunityStats();
+        }
         if (data && typeof data.visitorId === "string" && data.visitorId.startsWith("v_")) {
           try {
             sessionStorage.setItem(cacheKey, data.visitorId);
@@ -1227,12 +1349,69 @@ if (typeof document !== "undefined") {
         }
       }
     } catch (e) {
-      // Hálózati/timeout hiba esetén visszalépünk a tartós helyi azonosítóra
+      // Hálózati/timeout hiba esetén visszalépünk a gyorsítótárazott vagy tartós helyi azonosítóra
     } finally {
       if (timer) clearTimeout(timer);
     }
 
-    return getPersistentLocalVisitorId();
+    return cachedVid || getPersistentLocalVisitorId();
+  }
+
+  async function submitCommunityExamResult(summary) {
+    if (!summary) return;
+    const answeredCount = examState.items.filter((i) => i.chosenIdx !== null).length;
+    lastExamQualifiedForStats = answeredCount >= 5 && examState.elapsedSeconds >= 10;
+
+    const cfg = window.VILLALAP_LIVE_CONFIG || {};
+    const baseUrl = String(cfg.supabaseUrl || "").trim().replace(/\/+$/, "");
+    const anonKey = String(cfg.supabaseAnonKey || "").trim();
+    const canFetch =
+      baseUrl.length > 0 &&
+      anonKey.length > 0 &&
+      (typeof navigator === "undefined" || navigator.onLine !== false);
+
+    if (!canFetch) {
+      broadcastExamFinished(summary, null);
+      return;
+    }
+
+    const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 4000) : null;
+    let latestStats = null;
+    try {
+      const res = await fetch(`${baseUrl}/functions/v1/visitor-id`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          apikey: anonKey
+        },
+        body: JSON.stringify({
+          action: "submit_exam",
+          sig: getDeviceSignature(),
+          baseEarned: summary.baseEarned,
+          baseMax: summary.baseMax,
+          imscEarned: summary.imscEarned,
+          imscMax: summary.imscMax,
+          elapsedSeconds: examState.elapsedSeconds,
+          answeredCount,
+          sourceMode: examSourceMode
+        }),
+        signal: controller ? controller.signal : undefined
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data && data.stats) {
+          latestStats = data.stats;
+          communityStats = data.stats;
+          renderCommunityStats();
+        }
+      }
+    } catch (e) {
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+
+    broadcastExamFinished(summary, latestStats);
   }
 
   let activeVisitorId = getPersistentLocalVisitorId();
@@ -1315,7 +1494,7 @@ if (typeof document !== "undefined") {
     }
   }
 
-  function broadcastExamFinished(summary) {
+  function broadcastExamFinished(summary, stats = null) {
     if (!summary) return;
     if (liveChannel) {
       liveChannel
@@ -1327,7 +1506,8 @@ if (typeof document !== "undefined") {
             tabId: liveTabId,
             baseEarned: summary.baseEarned,
             baseMax: summary.baseMax,
-            grade: summary.grade
+            grade: summary.grade,
+            stats
           }
         })
         .catch(() => {});
@@ -1376,7 +1556,12 @@ if (typeof document !== "undefined") {
 
         liveChannel.on("broadcast", { event: "exam_finished" }, (msg) => {
           const p = msg && msg.payload;
-          if (!p || p.visitorId === activeVisitorId || p.tabId === liveTabId) return;
+          if (!p) return;
+          if (p.stats) {
+            communityStats = p.stats;
+            renderCommunityStats();
+          }
+          if (p.visitorId === activeVisitorId || p.tabId === liveTabId) return;
           showLiveToast(`🎉 Valaki épp végzett a vizsgával: ${p.baseEarned}/${p.baseMax} (${p.grade}-es)!`);
         });
 
