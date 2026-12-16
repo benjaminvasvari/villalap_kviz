@@ -1,0 +1,18 @@
+# Helyi élő jelenlét konfiguráció (Vercel buildben env változókból generálódik)
+live-config.js
+
+# Környezeti változók
+.env
+.env.*
+!.env.example
+
+# Build és Vercel munkakönyvtárak
+dist/
+.vercel/
+node_modules/
+
+# Operációs rendszer és szerkesztő fájlok
+.DS_Store
+Thumbs.db
+*.swp
+*.log

@@ -374,6 +374,20 @@ if (typeof document !== "undefined") {
   let examHistory = [];
   let examMinutes = 40;
   let examSourceMode = "mix";
+  let analyticsReady = false;
+
+  function trackVirtualPageview(path) {
+    if (!analyticsReady) return;
+    try {
+      if (
+        typeof window !== "undefined" &&
+        typeof window.va === "function" &&
+        /^https?:/.test(window.location.href)
+      ) {
+        window.va("pageview", { path });
+      }
+    } catch (_) {}
+  }
 
   // Aktív vizsga állapot
   let examState = {
@@ -506,6 +520,8 @@ if (typeof document !== "undefined") {
     document.getElementById("view-sheet").classList.toggle("hidden", mode !== "sheet");
     renderCurrentView();
     syncPresenceMode();
+    const modePaths = { exam: "/", quiz: "/gyakorlo", flash: "/kartyak", sheet: "/kerdesbank" };
+    trackVirtualPageview(modePaths[mode] || "/");
   }
 
   function ensureDeckBounds() {
@@ -675,6 +691,7 @@ if (typeof document !== "undefined") {
     }
 
     renderExamPhase();
+    trackVirtualPageview("/vizsga");
   }
 
   function renderExamPhase() {
@@ -805,6 +822,7 @@ if (typeof document !== "undefined") {
     renderExamPhase();
     syncPresenceMode();
     broadcastExamFinished(summary);
+    trackVirtualPageview("/vizsga-eredmeny");
     if (typeof window !== "undefined" && window.scrollTo) {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -1896,5 +1914,6 @@ if (typeof document !== "undefined") {
     selectCategory("all");
     setMode("exam");
     initLivePresence();
+    analyticsReady = true;
   });
 }
